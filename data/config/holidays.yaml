@@ -1,0 +1,57 @@
+holidays:
+  - id: hol-2026-12-25
+    date: 2026-12-25
+    end_date: null
+    name: Christmas
+    certainty: confirmed
+    source_type: official
+    notes: Confirmed public holiday.
+  - id: hol-2027-01-01
+    date: 2027-01-01
+    end_date: null
+    name: New Year's Day
+    certainty: confirmed
+    source_type: official
+    notes: Confirmed public holiday.
+  - id: hol-2027-01-18
+    date: 2027-01-18
+    end_date: null
+    name: Holiday
+    certainty: unverified
+    source_type: community
+    notes: Community-reported; not independently verified as an embassy closure.
+  - id: hol-2027-02-05
+    date: 2027-02-05
+    end_date: null
+    name: Kashmir Day
+    certainty: confirmed
+    source_type: official
+    notes: Confirmed Pakistan public holiday.
+  - id: hol-2027-02-08
+    date: 2027-02-08
+    end_date: null
+    name: Ramadan start
+    certainty: approximate
+    source_type: community_estimate
+    notes: Approximate Islamic calendar date; not an official embassy closure announcement.
+  - id: hol-2027-02-15
+    date: 2027-02-15
+    end_date: null
+    name: Holiday
+    certainty: unverified
+    source_type: community
+    notes: Community-reported; not independently verified as an embassy closure.
+  - id: hol-2027-03-09-eid
+    date: 2027-03-09
+    end_date: 2027-03-11
+    name: Eid ul Fitr
+    certainty: approximate
+    source_type: community_estimate
+    notes: Approximate multi-day window based on moon sighting; not an official embassy schedule.
+  - id: hol-2027-03-23
+    date: 2027-03-23
+    end_date: null
+    name: Pakistan Day
+    certainty: confirmed
+    source_type: official
+    notes: Confirmed Pakistan public holiday.

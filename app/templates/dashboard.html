@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-hero">
+  <p class="eyebrow">Community tracker</p>
+  <h1>EB2 NIW Interview Tracker</h1>
+  <p class="lede">
+    Track community-reported reinterview emails, interview experiences, and a provisional
+    estimate window for {{ owner.embassy }} applicants. All figures come from validated YAML data.
+  </p>
+  <p class="meta-line">Data updated {{ data_updated_at | format_datetime }} · Timezone {{ owner.timezone }}</p>
+</section>
+
+<section class="container" aria-label="Key statistics">
+  <div class="stat-grid">
+    <article class="stat-card">
+      <p class="stat-label">First interview groups</p>
+      <p class="stat-value">{{ stats.total_groups }}</p>
+    </article>
+    <article class="stat-card">
+      <p class="stat-label">Groups with reinterview emails</p>
+      <p class="stat-value">{{ stats.groups_with_emails }}</p>
+      <p class="stat-note">“Done” means emails reported, not visas issued</p>
+    </article>
+    <article class="stat-card">
+      <p class="stat-label">Reinterview reports</p>
+      <p class="stat-value">{{ stats.total_reinterview_reports }}</p>
+    </article>
+    <article class="stat-card">
+      <p class="stat-label">Interview experiences</p>
+      <p class="stat-value">{{ stats.total_experiences }}</p>
+      <p class="stat-note">{{ stats.pending_voice_reports }} pending voice notes</p>
+    </article>
+    <article class="stat-card">
+      <p class="stat-label">Days since owner interview</p>
+      <p class="stat-value">{{ stats.days_since_owner_interview }}</p>
+      <p class="stat-note">{{ stats.owner_interview_date | format_date }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="container dual-grid">
+  <div>
+    <div class="section-head">
+      <h2>Group status board</h2>
+      <p>Status is calculated from community reinterview email reports.</p>
+    </div>
+    <div class="stack">
+      {% for view in group_views %}
+      <article class="card group-card">
+        <div class="card-row">
+          <span class="status-pill status-{{ view.status.value }}" aria-label="Status {{ view.status_label }}">
+            {{ view.status_label }}
+          </span>
+          <h3>{{ view.group.label }}{% if view.group.is_owner_group %} <span class="tag">Owner</span>{% endif %}</h3>
+        </div>
+        <p class="muted">{{ view.notes }}</p>
+        <p class="meta-line">
+          Reports: {{ view.report_count }}
+          {% if view.report_ids %} · IDs {{ view.report_ids | join(', ') }}{% endif %}
+          {% if view.group.date_precision.value == 'month' %} · Month-level date{% endif %}
+        </p>
+      </article>
+      {% else %}
+      <p class="empty">No interview groups loaded.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <div class="section-head">
+      <h2>Personal estimate</h2>
+      <p>Provisional mathematical estimate only.</p>
+    </div>
+    <article class="card estimate-card">
+      {% if estimate.available %}
+      <p class="estimate-label">Earliest estimated date</p>
+      <p class="estimate-date">{{ estimate.earliest_estimated_date | format_date }}</p>
+      <p class="estimate-label">Latest estimated date</p>
+      <p class="estimate-date">{{ estimate.latest_estimated_date | format_date }}</p>
+      <dl class="kv">
+        <div><dt>Minimum observed gap</dt><dd>{{ estimate.min_gap_days }} days</dd></div>
+        <div><dt>Maximum observed gap</dt><dd>{{ estimate.max_gap_days }} days</dd></div>
+        <div><dt>Reports used</dt><dd>{{ estimate.sample_size }}</dd></div>
+        <div><dt>Owner first interview</dt><dd>{{ estimate.owner_first_interview | format_date }}</dd></div>
+      </dl>
+      <div class="callout">
+        <strong>Overlapping holidays in the window</strong>
+        {% if estimate.overlapping_holidays %}
+        <ul>
+          {% for holiday in estimate.overlapping_holidays %}
+          <li>
+            {{ holiday.name }}
+            ({{ holiday.date | format_date }}{% if holiday.end_date %}–{{ holiday.end_date | format_date }}{% endif %})
+            · {{ holiday.label_suffix }}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">No configured holidays overlap this window.</p>
+        {% endif %}
+      </div>
+      <p class="disclaimer-inline">{{ estimate.disclaimer }}</p>
+      <p class="meta-line">Calculated {{ estimate.calculated_at | format_datetime }} · Data {{ estimate.data_updated_at | format_datetime }}</p>
+      {% else %}
+      <p class="empty">{{ estimate.message }}</p>
+      {% endif %}
+    </article>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-head">
+    <h2>Latest community updates</h2>
+    <p>Newest submitted reports and experiences from the shared data files.</p>
+  </div>
+  <div class="update-grid">
+    {% for item in latest %}
+    <article class="card update-card">
+      <p class="eyebrow">{{ item.kind | status_label }}</p>
+      <h3>{% if item.href %}<a href="{{ item.href }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+      <p>{{ item.subtitle }}</p>
+      <p class="muted">{{ item.occurred_on | format_date }}</p>
+    </article>
+    {% else %}
+    <p class="empty">No community updates available yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+questions:
+  - id: q-education
+    prompt: Tell me about your education.
+    tip: Keep the answer short. Name degrees, institutions, and years. Be ready for a follow-up on how your education supports your NIW claim.
+    category: background
+    commonly_reported: true
+    order: 1
+  - id: q-medical
+    prompt: Does anyone in your family have a medical condition?
+    tip: Answer clearly and honestly. Know each family member's medical exam status, including any pending tests.
+    category: medical
+    commonly_reported: true
+    order: 2
+  - id: q-settlement
+    prompt: How do you plan to settle in the U.S.?
+    tip: Describe a practical first step for housing and daily life. Avoid long speculative stories.
+    category: settlement
+    commonly_reported: true
+    order: 3
+  - id: q-job
+    prompt: Have you started looking for a job?
+    tip: State what you have done so far. Applications, contacts, or a clear plan are enough. Do not invent offers.
+    category: employment
+    commonly_reported: true
+    order: 4
+  - id: q-travel
+    prompt: Tell me about your travel history. Why did you travel to those countries?
+    tip: Especially for Iran, Iraq, or similar destinations, prepare proof such as tickets, hotel bookings, places visited, and photographs.
+    category: travel
+    commonly_reported: true
+    order: 5
+  - id: q-current
+    prompt: What is your current situation (work and family)?
+    tip: Give a concise status update. Stick to facts the officer can verify.
+    category: background
+    commonly_reported: true
+    order: 6

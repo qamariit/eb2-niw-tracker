@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-hero">
+  <h1>About this tracker</h1>
+  <p class="lede">
+    An independent community resource for EB2 NIW applicants following interview and
+    reinterview activity reported around {{ owner.embassy }}.
+  </p>
+</section>
+
+<section class="container narrow stack">
+  <article class="card disclaimer-card" role="note">
+    <h2>Disclaimer</h2>
+    <p>
+      This website is an independent community tracking resource. It is not affiliated with
+      the US Embassy, USCIS, or the US Department of State. All information is based on
+      community reported experiences and may be incomplete or inaccurate. Estimates are not
+      official timelines or guarantees. This website does not provide legal advice.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Purpose</h2>
+    <p>
+      Help applicants track community-reported reinterview emails, interview experiences,
+      case milestones, provisional reinterview windows, embassy holidays, and preparation
+      resources—without inventing missing dates or outcomes.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>How community reports are collected</h2>
+    <p>
+      Reports are maintained as editable YAML files under <code>data/</code>. Each report has
+      a unique ID, optional source notes, a submission date, and an explicit verified flag.
+      Community-reported information is labeled separately from independently verified data.
+    </p>
+    <p class="muted">Currently loaded: {{ group_count }} groups · {{ report_count }} reinterview reports.</p>
+  </article>
+
+  <article class="card">
+    <h2>How estimates are calculated</h2>
+    <ol class="bullet-list">
+      <li>Collect reports with confirmed first interview and reinterview dates.</li>
+      <li>Calculate calendar-day gaps for each valid report.</li>
+      <li>Apply the observed minimum and maximum gaps to the owner first interview date from <code>owner.yaml</code>.</li>
+      <li>Identify holidays that overlap the resulting window.</li>
+      <li>Show sample size and last updated timestamp with the result.</li>
+    </ol>
+    <p>
+      Reports without confirmed reinterview dates are excluded. Owner dates are never mixed into
+      community gap samples. Social media post dates are never treated as interview dates.
+    </p>
+  </article>
+
+  <article class="card">
+    <h2>Data limitations</h2>
+    <ul class="bullet-list">
+      <li>Sample sizes are small and may not represent every applicant cohort.</li>
+      <li>Categories, outcomes, and dates can be incomplete or approximate.</li>
+      <li>Holiday entries may be confirmed, approximate, or unverified community estimates.</li>
+      <li>A “Done” group status means reinterview emails were reported, not that visas were issued.</li>
+    </ul>
+    <p class="meta-line">Last data update: {{ data_updated_at | format_datetime }}</p>
+  </article>
+
+  <article class="card">
+    <h2>Privacy policy</h2>
+    <p>
+      This site does not collect passport numbers, case numbers, medical documents, or other
+      sensitive immigration identifiers. The preparation checklist stores completion state only
+      in the browser’s localStorage. There are no unnecessary tracking cookies.
+    </p>
+  </article>
+</section>
+{% endblock %}

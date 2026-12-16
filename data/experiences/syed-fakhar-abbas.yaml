@@ -1,0 +1,31 @@
+id: exp-syed-fakhar-abbas
+slug: syed-fakhar-abbas
+display_name: Syed Fakhar Abbas
+anonymous: false
+interview_date: 2026-11-19
+interview_date_approximate: false
+date_is_post_date: false
+location: Not specified
+interview_type: reinterview
+outcome: conditional_approval
+outcome_label: Conditional approval
+duration_minutes: 30
+duration_text: Almost 30 minutes
+passports_kept: true
+questions:
+  - Current situation
+  - Education background
+  - Travel history (Iran and Iraq, 2025)
+additional_documents_requested:
+  - Flight tickets
+  - Hotel bookings
+  - Places visited
+  - Photographs
+questions_similar_to_first: null
+travel_history_notes: Iran and Iraq in 2025; described as a religious tour.
+notes: >-
+  Conditionally approved with passports kept until requested travel documents
+  are provided. Keep proof of any past travel organized.
+reported_date: 2026-11-19
+source_notes: Community-reported interview experience.
+verified: false

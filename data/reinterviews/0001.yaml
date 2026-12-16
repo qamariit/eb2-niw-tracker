@@ -1,0 +1,15 @@
+id: "0001"
+category: Not specified
+first_interview_date: 2026-02-11
+reinterview_date: null
+email_received: true
+email_received_date: null
+scheduled_reinterview: false
+completed_reinterview: false
+report_status: email_received_no_date
+date_approximate: false
+group_id: group-2026-02-11
+reported_date: 2026-12-03
+source_notes: Community report. Email received but no confirmed reinterview date. Excluded from gap calculations.
+verified: false
+notes: First report has an email received but no confirmed reinterview date.

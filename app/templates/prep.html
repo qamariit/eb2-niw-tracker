@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block head %}
+<script src="/static/js/prep.js" defer></script>
+{% endblock %}
+{% block content %}
+<section class="container page-hero">
+  <h1>Preparation Center</h1>
+  <p class="lede">
+    Document checklist, practice questions, and community tips. Checklist progress is saved
+    only in this browser via localStorage. No sensitive applicant information is stored on the server.
+  </p>
+</section>
+
+<section class="container" x-data="prepChecklist({{ checklist | length }})">
+  <article class="card print-section">
+    <div class="section-head row-between">
+      <div>
+        <h2>Document checklist</h2>
+        <p>Completion is stored locally on this device.</p>
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="window.print()">Print checklist</button>
+    </div>
+    <div class="progress" role="progressbar" :aria-valuenow="percent" aria-valuemin="0" aria-valuemax="100" :aria-label="'Checklist ' + percent + ' percent complete'">
+      <div class="progress-bar" :style="'width:' + percent + '%'"></div>
+    </div>
+    <p class="muted"><span x-text="done"></span> of <span x-text="total"></span> complete (<span x-text="percent"></span>%)</p>
+    <ul class="checklist">
+      {% for item in checklist %}
+      <li>
+        <label class="check-row">
+          <input type="checkbox" :checked="state['{{ item.id }}']" @change="toggle('{{ item.id }}')">
+          <span>{{ item.label }}</span>
+        </label>
+      </li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <div class="dual-grid prep-grid">
+    <article class="card" x-data="{ open: null }">
+      <h2>Practice interview questions</h2>
+      <p class="muted">Reveal tips only when you are ready. Tips are preparation guidance, not scripts.</p>
+      <ul class="question-list">
+        {% for question in questions %}
+        <li>
+          <button class="question-trigger" type="button" @click="open = open === '{{ question.id }}' ? null : '{{ question.id }}'" :aria-expanded="(open === '{{ question.id }}').toString()">
+            {{ question.prompt }}
+          </button>
+          <div class="question-tip" x-show="open === '{{ question.id }}'" x-cloak>
+            <p>{{ question.tip }}</p>
+            {% if question.commonly_reported %}<p class="tag">Commonly reported</p>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>Interview preparation tips</h2>
+      <ul class="tip-list">
+        {% for tip in tips %}
+        <li>
+          <h3>{{ tip.title }}</h3>
+          <p>{{ tip.body }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+items:
+  - id: pending-jahanzaib-khalid
+    name: Jahanzaib Khalid
+    status: awaiting_transcript
+    media_type: voice_note
+    notes: Voice note reported; text transcript not yet available.
+    reported_date: 2026-11-25
+    source_notes: Community pending report.
+  - id: pending-agha-nabi
+    name: Agha Nabi
+    status: awaiting_transcript
+    media_type: voice_note
+    notes: Voice note reported; text transcript not yet available.
+    reported_date: 2026-11-25
+    source_notes: Community pending report.
+  - id: pending-osama
+    name: Osama
+    status: awaiting_transcript
+    media_type: voice_note
+    notes: Voice note reported; text transcript not yet available.
+    reported_date: 2026-11-25
+    source_notes: Community pending report.

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-hero">
+  <h1>Interview Experiences</h1>
+  <p class="lede">
+    Community-reported interviews and outcome updates. Pending voice notes are listed separately
+    and are not counted as completed experiences.
+  </p>
+</section>
+
+<section class="container">
+  <form class="filters card" method="get" action="/experiences" role="search">
+    <div class="filter-grid">
+      <label>
+        Search
+        <input type="search" name="q" value="{{ filters.q }}" placeholder="Name, outcome, notes">
+      </label>
+      <label>
+        Outcome
+        <select name="outcome">
+          <option value="">All outcomes</option>
+          {% for item in outcomes %}
+          <option value="{{ item }}" {% if filters.outcome == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Location
+        <select name="location">
+          <option value="">All locations</option>
+          {% for item in locations %}
+          <option value="{{ item }}" {% if filters.location == item %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="filter-actions">
+      <button class="btn" type="submit">Apply filters</button>
+      <a class="btn btn-ghost" href="/experiences">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="container">
+  <article class="card">
+    <h2>Commonly reported questions</h2>
+    {% if common_questions %}
+    <ul class="bullet-list">
+      {% for question, count in common_questions %}
+      <li>{{ question }} <span class="muted">({{ count }} report{{ 's' if count != 1 else '' }})</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">No interview questions have been reported yet.</p>
+    {% endif %}
+  </article>
+</section>
+
+<section class="container experience-grid">
+  {% for experience in experiences %}
+  <article class="card experience-card">
+    <div class="card-row">
+      <span class="status-pill outcome-{{ experience.outcome.value }}">{{ experience.outcome_label }}</span>
+      {% if not experience.verified %}<span class="tag">Unverified</span>{% endif %}
+    </div>
+    <h2><a href="/experiences/{{ experience.slug }}">{{ experience.public_name }}</a></h2>
+    <p class="meta-line">
+      {% if experience.date_is_post_date %}
+        Post date {{ experience.post_date | format_date }} <span class="tag">Not interview date</span>
+      {% else %}
+        {{ experience.interview_date | format_date }}
+        {% if experience.interview_date_approximate %}<span class="tag">Approximate</span>{% endif %}
+      {% endif %}
+      · {{ experience.location or 'Not specified' }}
+      · {{ experience.interview_type.replace('_', ' ') | title }}
+    </p>
+    <p>{{ experience.notes or 'No additional notes.' }}</p>
+    <p class="muted">Duration: {{ experience.duration_text or 'Not specified' }}</p>
+    <a class="text-link" href="/experiences/{{ experience.slug }}">View details</a>
+  </article>
+  {% else %}
+  <p class="empty">No experiences match the current filters.</p>
+  {% endfor %}
+</section>
+
+<section class="container">
+  <article class="card pending-card">
+    <h2>Pending voice reports</h2>
+    <p class="muted">Displayed separately. Not counted as completed interview experiences.</p>
+    <ul class="bullet-list">
+      {% for item in pending %}
+      <li>
+        <strong>{{ item.name }}</strong>
+        · {{ item.status | status_label }}
+        {% if item.notes %} — {{ item.notes }}{% endif %}
+      </li>
+      {% else %}
+      <li class="empty">No pending voice reports.</li>
+      {% endfor %}
+    </ul>
+  </article>
+</section>
+{% endblock %}

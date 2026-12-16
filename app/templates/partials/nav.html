@@ -1,0 +1,34 @@
+<header class="site-header">
+  <div class="container nav-wrap" x-data="{ open: false }">
+    <a class="brand" href="/" aria-label="{{ app_name }} home">
+      <span class="brand-mark" aria-hidden="true">EB2</span>
+      <span class="brand-text">
+        <strong>NIW Interview Tracker</strong>
+        <span class="brand-sub">Islamabad community reports</span>
+      </span>
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      @click="open = !open"
+      :aria-expanded="open.toString()"
+      aria-controls="site-nav"
+    >
+      <span class="sr-only">Menu</span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" :class="{ 'is-open': open }" aria-label="Primary">
+      <a href="/" class="{{ 'is-active' if active_page == 'dashboard' else '' }}">Dashboard</a>
+      <a href="/tracker" class="{{ 'is-active' if active_page == 'tracker' else '' }}">Tracker</a>
+      <a href="/timeline" class="{{ 'is-active' if active_page == 'timeline' else '' }}">Timeline</a>
+      <a href="/experiences" class="{{ 'is-active' if active_page == 'experiences' else '' }}">Experiences</a>
+      <a href="/prep" class="{{ 'is-active' if active_page == 'prep' else '' }}">Prep</a>
+      <a href="/about" class="{{ 'is-active' if active_page == 'about' else '' }}">About</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+        Theme
+      </button>
+    </nav>
+  </div>
+</header>

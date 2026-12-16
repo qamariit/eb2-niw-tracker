@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-hero">
+  <h1>Timeline</h1>
+  <p class="lede">
+    Owner milestones, community reports, experiences, provisional estimates, and holidays.
+    Estimates are labeled separately and are never shown as actual events.
+  </p>
+  <form method="get" action="/timeline" class="inline-form">
+    <input type="hidden" id="holidays-field" name="holidays" value="{{ '1' if include_holidays else '0' }}">
+    <label class="check-inline">
+      <input
+        type="checkbox"
+        {% if include_holidays %}checked{% endif %}
+        onchange="document.getElementById('holidays-field').value = this.checked ? '1' : '0'; this.form.submit();"
+      >
+      Show holiday events
+    </label>
+  </form>
+</section>
+
+<section class="container">
+  <ol class="timeline" aria-label="Case and community timeline">
+    {% for event in events %}
+    <li class="timeline-item type-{{ event.event_type.value }}{% if event.is_estimate %} is-estimate{% endif %}">
+      <div class="timeline-marker" aria-hidden="true" data-icon="{{ event.icon }}"></div>
+      <article class="timeline-card card">
+        <p class="meta-line">
+          <time datetime="{{ event.date.isoformat() }}">{{ event.date | format_date }}</time>
+          {% if event.end_date %}– <time datetime="{{ event.end_date.isoformat() }}">{{ event.end_date | format_date }}</time>{% endif %}
+          <span class="tag">{{ event.event_type.value | status_label }}</span>
+          {% if event.is_estimate %}<span class="tag tag-estimate">Estimate</span>{% endif %}
+          {% if event.is_approximate %}<span class="tag">Approximate</span>{% endif %}
+          {% if event.is_verified %}<span class="tag tag-verified">Verified</span>{% else %}<span class="tag">Community reported</span>{% endif %}
+        </p>
+        <h2>{{ event.title }}</h2>
+        <p>{{ event.description }}</p>
+      </article>
+    </li>
+    {% else %}
+    <li class="empty">No timeline events available.</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ title }} · {{ app_name }}{% endblock %}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ base_url }}{{ canonical_path }}">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }} · {{ app_name }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ base_url }}{{ canonical_path }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title }} · {{ app_name }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="/static/js/theme.js" defer></script>
+  <script src="/static/js/htmx.min.js" defer></script>
+  {% block head %}{% endblock %}
+  <script src="/static/js/alpine.min.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ app_name }}",
+    "url": "{{ base_url }}/",
+    "description": "{{ description | e }}"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "partials/nav.html" %}
+  <main id="main" class="main">
+    {% if load_errors %}
+    <div class="banner banner-error" role="alert">
+      <strong>Data validation issues</strong>
+      <ul>
+        {% for error in load_errors %}
+        <li><code>{{ error }}</code></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if duplicate_warnings %}
+    <div class="banner banner-warn" role="status">
+      <strong>Possible duplicate reports</strong>
+      <ul>
+        {% for warning in duplicate_warnings %}
+        <li>{{ warning }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+tips:
+  - id: tip-brief
+    title: Keep answers short
+    body: Community reports describe most interviews as brief. Answer clearly and stop when the question is covered.
+    order: 1
+  - id: tip-travel-proof
+    title: Organize travel proof
+    body: One report involved Iran and Iraq travel in 2025. Flight tickets, hotel bookings, places visited, and photographs were requested.
+    order: 2
+  - id: tip-ap
+    title: Administrative processing can still happen
+    body: Administrative processing has been reported even when the officer said the case looked clear. That outcome is separate from the interview answers alone.
+    order: 3
+  - id: tip-passports
+    title: Expect passports to be retained
+    body: Several experiences report that the embassy kept passports regardless of whether the outcome was approval, conditional approval, or administrative processing.
+    order: 4
+  - id: tip-estimate
+    title: Treat estimates as mathematics, not promises
+    body: The personal window on this site is a provisional calculation from limited community reports. It is not an official embassy timeline.
+    order: 5

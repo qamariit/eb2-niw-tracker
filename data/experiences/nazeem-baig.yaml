@@ -1,0 +1,29 @@
+id: exp-nazeem-baig
+slug: nazeem-baig
+display_name: Nazeem Baig
+anonymous: false
+interview_date: 2026-11-23
+interview_date_approximate: false
+date_is_post_date: false
+location: Islamabad
+interview_type: reinterview
+outcome: administrative_processing
+outcome_label: Administrative Processing
+duration_minutes: null
+duration_text: Not specified
+passports_kept: true
+questions:
+  - Education
+  - Medical conditions in the family
+  - Settlement plans in the U.S.
+  - Job search status
+additional_documents_requested: []
+questions_similar_to_first: true
+travel_history_notes: null
+notes: >-
+  Questions were reportedly similar to the first interview. Officer indicated
+  the case seemed clear and the embassy had items to sort out. Administrative
+  processing did not appear tied solely to weak answers.
+reported_date: 2026-11-24
+source_notes: Community-reported interview experience.
+verified: false

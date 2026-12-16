@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container page-hero">
+  <p class="eyebrow"><a href="/experiences">Interview experiences</a></p>
+  <h1>{{ experience.public_name }}</h1>
+  <p class="lede">{{ experience.outcome_label }} · {{ experience.location or 'Location not specified' }}</p>
+</section>
+
+<section class="container narrow">
+  <article class="card">
+    <dl class="kv">
+      <div>
+        <dt>Interview date</dt>
+        <dd>
+          {% if experience.date_is_post_date %}
+            Not specified as an interview date. Post date: {{ experience.post_date | format_date }}
+          {% else %}
+            {{ experience.interview_date | format_date }}
+            {% if experience.interview_date_approximate %} (approximate){% endif %}
+          {% endif %}
+        </dd>
+      </div>
+      <div><dt>Interview type</dt><dd>{{ experience.interview_type.replace('_', ' ') | title }}</dd></div>
+      <div><dt>Duration</dt><dd>{{ experience.duration_text or 'Not specified' }}</dd></div>
+      <div>
+        <dt>Passports kept</dt>
+        <dd>
+          {% if experience.passports_kept is none %}Not specified
+          {% elif experience.passports_kept %}Yes
+          {% else %}No{% endif %}
+        </dd>
+      </div>
+      <div><dt>Verification</dt><dd>{{ 'Independently verified' if experience.verified else 'Community reported / unverified' }}</dd></div>
+      <div><dt>Reported</dt><dd>{{ experience.reported_date | format_date }}</dd></div>
+    </dl>
+
+    {% if experience.questions %}
+    <h2>Questions</h2>
+    <ul class="bullet-list">
+      {% for question in experience.questions %}
+      <li>{{ question }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if experience.additional_documents_requested %}
+    <h2>Additional documents requested</h2>
+    <ul class="bullet-list">
+      {% for doc in experience.additional_documents_requested %}
+      <li>{{ doc }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if experience.travel_history_notes %}
+    <h2>Travel history notes</h2>
+    <p>{{ experience.travel_history_notes }}</p>
+    {% endif %}
+
+    {% if experience.notes %}
+    <h2>Notes</h2>
+    <p>{{ experience.notes }}</p>
+    {% endif %}
+
+    {% if experience.source_notes %}
+    <p class="muted">Source: {{ experience.source_notes }}</p>
+    {% endif %}
+    <p class="disclaimer-inline">This page does not include passport numbers, case numbers, or medical documents.</p>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+items:
+  - id: ck-passports
+    label: Passports for all family members, valid and in good condition
+    category: documents
+    order: 1
+  - id: ck-appointment
+    label: Interview appointment letter and DS-260 confirmation page
+    category: documents
+    order: 2
+  - id: ck-civil
+    label: Original civil documents (birth, marriage) with translations where required
+    category: documents
+    order: 3
+  - id: ck-education
+    label: Education documents and transcripts, ready to explain
+    category: documents
+    order: 4
+  - id: ck-medical
+    label: Medical exam results for every family member; check holds or pending tests
+    category: documents
+    order: 5
+  - id: ck-settlement
+    label: Settlement plan notes (housing and how you will start in the U.S.)
+    category: preparation
+    order: 6
+  - id: ck-job
+    label: Job search plan (applications, contacts, or offers if any)
+    category: preparation
+    order: 7
+  - id: ck-travel
+    label: Travel history proof (tickets, bookings, itinerary, photos) if asked
+    category: documents
+    order: 8
+  - id: ck-i140
+    label: Copies of NIW approval notice (I-140) and key case documents
+    category: documents
+    order: 9
+  - id: ck-organize
+    label: Entire file organized in one folder, in interview order
+    category: preparation
+    order: 10

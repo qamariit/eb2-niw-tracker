@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block head %}
+<script src="/static/js/chart.umd.min.js" defer></script>
+<script src="/static/js/tracker-chart.js" defer></script>
+{% endblock %}
+{% block content %}
+<section class="container page-hero">
+  <h1>Reinterview Tracker</h1>
+  <p class="lede">
+    Search and filter community reinterview reports. Missing dates are shown as
+    “Not specified”, never as a zero-day gap.
+  </p>
+</section>
+
+<section class="container">
+  <form class="filters card" method="get" action="/tracker" role="search">
+    <div class="filter-grid">
+      <label>
+        Search
+        <input type="search" name="q" value="{{ filters.q }}" placeholder="ID, category, notes">
+      </label>
+      <label>
+        Category
+        <select name="category">
+          <option value="">All categories</option>
+          {% for cat in categories %}
+          <option value="{{ cat }}" {% if filters.category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        First interview group
+        <select name="group">
+          <option value="">All groups</option>
+          {% for group in groups %}
+          <option value="{{ group.id }}" {% if filters.group == group.id %}selected{% endif %}>{{ group.label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Sort
+        <select name="sort">
+          <option value="gap" {% if filters.sort == 'gap' %}selected{% endif %}>Gap days</option>
+          <option value="first" {% if filters.sort == 'first' %}selected{% endif %}>First interview</option>
+          <option value="reinterview" {% if filters.sort == 'reinterview' %}selected{% endif %}>Reinterview date</option>
+          <option value="reported" {% if filters.sort == 'reported' %}selected{% endif %}>Reported date</option>
+        </select>
+      </label>
+    </div>
+    <div class="filter-actions">
+      <button class="btn" type="submit">Apply filters</button>
+      <a class="btn btn-ghost" href="/tracker">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="container">
+  <div class="card chart-card">
+    <h2>Observed gap days</h2>
+    <p class="muted" id="gap-chart-summary">
+      Chart shows calendar-day gaps for reports with confirmed reinterview dates only.
+    </p>
+    <canvas id="gap-chart" aria-describedby="gap-chart-summary" height="120"
+      data-labels='[{% for record in chart_records %}"#{{ record.report_id }}"{% if not loop.last %},{% endif %}{% endfor %}]'
+      data-values='[{% for record in chart_records %}{{ record.gap_days }}{% if not loop.last %},{% endif %}{% endfor %}]'></canvas>
+    <noscript>
+      <ul>
+        {% for record in chart_records %}
+        <li>Report #{{ record.report_id }}: {{ record.gap_days }} days</li>
+        {% else %}
+        <li>No confirmed gap data in the current filter set.</li>
+        {% endfor %}
+      </ul>
+    </noscript>
+  </div>
+</section>
+
+<section class="container">
+  <div class="table-wrap card">
+    <table class="data-table">
+      <caption class="sr-only">Reinterview reports</caption>
+      <thead>
+        <tr>
+          <th scope="col">Report ID</th>
+          <th scope="col">Category</th>
+          <th scope="col">First interview</th>
+          <th scope="col">Reinterview</th>
+          <th scope="col">Gap days</th>
+          <th scope="col">Report status</th>
+          <th scope="col">Reported date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for report in reports %}
+        {% set gap = gaps.get(report.id) %}
+        <tr>
+          <td data-label="Report ID">{{ report.id }}</td>
+          <td data-label="Category">{{ report.category }}</td>
+          <td data-label="First interview">{{ report.first_interview_date | format_date }}</td>
+          <td data-label="Reinterview">
+            {% if report.reinterview_date %}
+              {{ report.reinterview_date | format_date }}
+              {% if report.date_approximate %}<span class="tag">Approximate</span>{% endif %}
+            {% else %}
+              <span class="missing">Not specified</span>
+            {% endif %}
+          </td>
+          <td data-label="Gap days">
+            {% if gap %}{{ gap.gap_days }}{% else %}<span class="missing">n/a</span>{% endif %}
+          </td>
+          <td data-label="Report status">{{ report.report_status.value | status_label }}{% if not report.verified %} <span class="tag">Unverified</span>{% endif %}</td>
+          <td data-label="Reported date">{{ report.reported_date | format_date }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="empty">No reports match the current filters.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">Source notes remain attached to each YAML report file and are available through the API.</p>
+</section>
+{% endblock %}

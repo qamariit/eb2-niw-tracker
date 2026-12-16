@@ -1,0 +1,44 @@
+[project]
+name = "eb2-niw-tracker"
+version = "1.0.0"
+description = "EB2 NIW Interview and Reinterview Tracker"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.168.1",
+  "starlette==1.10.0",
+  "uvicorn==0.34.0",
+  "gunicorn==23.0.0",
+  "jinja2==3.1.6",
+  "pydantic==2.10.4",
+  "pydantic-settings==2.7.0",
+  "PyYAML==6.0.2",
+  "python-multipart==0.0.31",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx==0.28.1",
+  "pytest==9.0.3",
+  "pytest-cov==6.0.0",
+  "ruff==0.8.4",
+  "black==26.10.1",
+  "pip-audit==2.7.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

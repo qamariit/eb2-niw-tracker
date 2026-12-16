@@ -1,0 +1,26 @@
+id: exp-bajwa
+slug: bajwa
+display_name: Bajwa
+anonymous: false
+interview_date: null
+interview_date_approximate: true
+date_is_post_date: true
+post_date: 2026-11-16
+location: Not specified
+interview_type: update
+outcome: visa_issued
+outcome_label: Visas received
+duration_minutes: null
+duration_text: Not specified
+passports_kept: null
+questions: []
+additional_documents_requested: []
+questions_similar_to_first: null
+travel_history_notes: null
+notes: >-
+  Social media update that visas were received for the applicant and family.
+  The 16 November 2026 date is a post date, not an interview date, and must not
+  be treated as an interview date.
+reported_date: 2026-11-16
+source_notes: Community social media update. Post date is not an interview date.
+verified: false
