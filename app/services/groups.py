@@ -38,9 +38,6 @@ def compute_group_statuses(
                 f"{count} reinterview report(s). Done means emails were reported, "
                 "not that visas were issued."
             )
-        elif group.is_owner_group:
-            status = GroupStatus.WAITING
-            notes = "Owner first interview group has no reported reinterview email yet."
         else:
             status = GroupStatus.NO_REPORTS_YET
             notes = "No community reports are available for this group yet."

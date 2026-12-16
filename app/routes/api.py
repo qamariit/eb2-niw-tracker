@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from datetime import date
+from typing import Annotated
+
 from fastapi import APIRouter, HTTPException, Query
 
 from app.repositories.data_store import get_data_store
-from app.services.estimate import calculate_owner_estimate
+from app.services.estimate import calculate_community_estimate
 from app.services.gaps import build_gap_records
 from app.services.groups import compute_group_statuses
 from app.services.stats import build_dashboard
@@ -20,10 +23,12 @@ async def api_health() -> dict:
     return {"status": "ok"}
 
 
+@router.get("/site")
 @router.get("/owner")
-async def api_owner() -> dict:
+async def api_site() -> dict:
+    """Public site configuration only (no personal case dates)."""
     data = get_data_store().get_data()
-    return data.owner.model_dump(mode="json")
+    return data.site.model_dump(mode="json")
 
 
 @router.get("/holidays")
@@ -85,12 +90,17 @@ async def api_gaps() -> dict:
 
 
 @router.get("/estimate")
-async def api_estimate() -> dict:
+async def api_estimate(
+    first_interview: Annotated[
+        date | None,
+        Query(description="Optional visitor first-interview date for a provisional window."),
+    ] = None,
+) -> dict:
     data = get_data_store().get_data()
-    estimate = calculate_owner_estimate(
-        data.owner,
+    estimate = calculate_community_estimate(
         data.reinterviews,
         data.holidays,
+        reference_first_interview=first_interview,
         data_updated_at=data.data_updated_at,
     )
     return estimate.model_dump(mode="json")
@@ -156,14 +166,12 @@ async def api_tips() -> dict:
 @router.get("/timeline")
 async def api_timeline(holidays: str = Query(default="1")) -> dict:
     data = get_data_store().get_data()
-    estimate = calculate_owner_estimate(
-        data.owner,
+    estimate = calculate_community_estimate(
         data.reinterviews,
         data.holidays,
         data_updated_at=data.data_updated_at,
     )
     events = build_timeline(
-        data.owner,
         data.groups,
         data.reinterviews,
         data.experiences,

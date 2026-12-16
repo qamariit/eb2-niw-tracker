@@ -1,27 +1,21 @@
-"""Owner immigration case configuration model."""
-
-from datetime import date
+"""Public site configuration model (no personal case data)."""
 
 from pydantic import BaseModel
 
 
-class OwnerConfig(BaseModel):
-    """Editable owner case details from data/config/owner.yaml."""
+class SiteConfig(BaseModel):
+    """Public site settings from data/config/site.yaml.
+
+    Do not store personal priority dates, interview dates, case numbers,
+    or other private applicant information in this configuration.
+    """
 
     immigration_category: str
-    priority_date: date
-    documentarily_qualified: date
-    first_interview: date
     embassy: str
     timezone: str = "Asia/Karachi"
-    display_name: str = "Owner"
+    site_name: str = "EB2 NIW Interview Tracker"
     notes: str | None = None
 
 
-class OwnerMilestone(BaseModel):
-    """A single owner timeline milestone derived from configuration."""
-
-    key: str
-    label: str
-    date: date
-    kind: str = "owner_milestone"
+# Backward-compatible alias used by older imports/tests during transition.
+OwnerConfig = SiteConfig

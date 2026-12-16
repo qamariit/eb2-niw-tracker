@@ -1,4 +1,4 @@
-"""Gap calculation and owner estimate tests."""
+"""Gap calculation and community estimate tests."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from datetime import date
 from app.models.common import Certainty, SourceType
 from app.models.holiday import Holiday
 from app.repositories.data_store import DataStore
-from app.services.estimate import calculate_owner_estimate, holidays_overlapping_window
+from app.services.estimate import calculate_community_estimate, holidays_overlapping_window
 from app.services.gaps import build_gap_records, min_max_gaps
 
 
@@ -32,10 +32,9 @@ def test_gap_values_match_seed_expectations(store: DataStore) -> None:
     assert max_gap == 339
 
 
-def test_owner_estimate_window(store: DataStore) -> None:
+def test_community_estimate_without_personal_dates(store: DataStore) -> None:
     data = store.get_data()
-    estimate = calculate_owner_estimate(
-        data.owner,
+    estimate = calculate_community_estimate(
         data.reinterviews,
         data.holidays,
         data_updated_at=data.data_updated_at,
@@ -44,16 +43,28 @@ def test_owner_estimate_window(store: DataStore) -> None:
     assert estimate.sample_size == 6
     assert estimate.min_gap_days == 304
     assert estimate.max_gap_days == 339
+    assert estimate.reference_first_interview is None
+    assert estimate.earliest_estimated_date is None
+    assert estimate.latest_estimated_date is None
+    assert "0001" not in estimate.report_ids_used
+
+
+def test_projected_window_requires_explicit_reference(store: DataStore) -> None:
+    data = store.get_data()
+    estimate = calculate_community_estimate(
+        data.reinterviews,
+        data.holidays,
+        reference_first_interview=date(2026, 4, 8),
+    )
     assert estimate.earliest_estimated_date == date(2027, 2, 6)
     assert estimate.latest_estimated_date == date(2027, 3, 13)
-    assert "0001" not in estimate.report_ids_used
-    assert estimate.owner_first_interview == date(2026, 4, 8)
+    assert estimate.reference_first_interview == date(2026, 4, 8)
 
 
 def test_estimate_insufficient_reports(store: DataStore) -> None:
     data = store.get_data()
     only_incomplete = [r for r in data.reinterviews if r.id == "0001"]
-    estimate = calculate_owner_estimate(data.owner, only_incomplete, data.holidays)
+    estimate = calculate_community_estimate(only_incomplete, data.holidays)
     assert estimate.available is False
     assert "Insufficient" in (estimate.message or "")
 
@@ -88,12 +99,9 @@ def test_holiday_overlap_detection() -> None:
     assert ids == {"h1", "h3"}
 
 
-def test_owner_date_not_used_in_community_gaps(store: DataStore) -> None:
-    data = store.get_data()
-    estimate = calculate_owner_estimate(data.owner, data.reinterviews, data.holidays)
-    assert data.owner.first_interview.isoformat() == "2026-04-08"
-    assert all(
-        report.first_interview_date != data.owner.first_interview
-        for report in data.reinterviews
-        if report.id in estimate.report_ids_used
-    )
+def test_site_config_has_no_personal_case_dates(store: DataStore) -> None:
+    site = store.get_data().site
+    payload = site.model_dump()
+    assert "priority_date" not in payload
+    assert "documentarily_qualified" not in payload
+    assert "first_interview" not in payload

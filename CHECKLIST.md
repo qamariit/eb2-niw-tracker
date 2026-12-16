@@ -2,7 +2,7 @@
 
 | Requirement | Implementation |
 |---|---|
-| Owner config editable via YAML | `data/config/owner.yaml` + `OwnerConfig` |
+| Public site config editable via YAML | `data/config/site.yaml` + `SiteConfig` |
 | YAML single source of truth | `data/**` loaded by `DataStore` |
 | Pydantic validation | `app/models/*` |
 | Duplicate detection | `DataStore._detect_duplicates` |
@@ -10,7 +10,7 @@
 | Distinct event statuses | `ReportStatus` / experience outcomes |
 | Group status Done/Waiting/No reports | `app/services/groups.py` |
 | Gap calculator | `app/services/gaps.py` |
-| Personal estimate + holiday overlap | `app/services/estimate.py` |
+| Community gap estimate + browser-only calculator | `app/services/estimate.py` + `estimate-calculator.js` |
 | Dashboard `/` | `app/routes/pages.py` + `dashboard.html` |
 | Tracker `/tracker` + Chart.js | `tracker.html` + `static/js/tracker-chart.js` |
 | Timeline `/timeline` | `timeline.html` + `app/services/timeline.py` |

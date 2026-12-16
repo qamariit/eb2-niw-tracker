@@ -88,7 +88,8 @@ def create_app() -> FastAPI:
                 "data_updated_at": data.data_updated_at,
                 "load_errors": data.load_errors,
                 "duplicate_warnings": data.duplicate_warnings,
-                "owner": data.owner,
+                "owner": data.site,
+                "site": data.site,
             }
         except Exception:  # noqa: BLE001
             return {
@@ -101,6 +102,7 @@ def create_app() -> FastAPI:
                 "load_errors": [],
                 "duplicate_warnings": [],
                 "owner": None,
+                "site": None,
             }
 
     @app.exception_handler(StarletteHTTPException)

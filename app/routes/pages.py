@@ -6,7 +6,7 @@ from fastapi import APIRouter, Query, Request
 from fastapi.responses import HTMLResponse
 
 from app.repositories.data_store import get_data_store
-from app.services.estimate import calculate_owner_estimate
+from app.services.estimate import calculate_community_estimate
 from app.services.gaps import build_gap_records
 from app.services.groups import compute_group_statuses
 from app.services.stats import build_dashboard
@@ -34,7 +34,8 @@ def _page_context(
         "data_updated_at": data.data_updated_at,
         "load_errors": data.load_errors,
         "duplicate_warnings": data.duplicate_warnings,
-        "owner": data.owner,
+        "owner": data.site,
+        "site": data.site,
         **extra,
     }
 
@@ -147,14 +148,12 @@ async def timeline(
     """Vertical immigration and community timeline."""
     data = get_data_store().get_data()
     include_holidays = holidays != "0"
-    estimate = calculate_owner_estimate(
-        data.owner,
+    estimate = calculate_community_estimate(
         data.reinterviews,
         data.holidays,
         data_updated_at=data.data_updated_at,
     )
     events = build_timeline(
-        data.owner,
         data.groups,
         data.reinterviews,
         data.experiences,
@@ -168,7 +167,7 @@ async def timeline(
         _page_context(
             request,
             title="Timeline",
-            description="Owner milestones, community reports, estimates, and holidays.",
+            description="Community reports, interview experiences, and holidays.",
             active="timeline",
             events=events,
             estimate=estimate,

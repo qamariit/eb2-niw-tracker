@@ -8,7 +8,7 @@ All dashboard figures, charts, tables, timelines, and estimates are derived from
 
 - Dashboard with group status, personal provisional estimate, and latest updates
 - Searchable reinterview tracker with gap chart
-- Timeline of owner milestones, community reports, experiences, estimates, and holidays
+- Timeline of community reports, experiences, and holidays
 - Interview experience pages plus pending voice-note queue
 - Preparation center with checklist (localStorage), practice questions, and tips
 - Read-only JSON API, health check, sitemap, robots.txt
@@ -57,7 +57,7 @@ YAML under `data/` is the single source of truth.
 
 | Path | Purpose |
 |---|---|
-| `data/config/owner.yaml` | Owner immigration milestones |
+| `data/config/site.yaml` | Public site settings only (no personal case dates) |
 | `data/config/holidays.yaml` | Embassy holidays and estimates |
 | `data/config/checklist.yaml` | Prep checklist items |
 | `data/config/questions.yaml` | Practice questions and tips |
@@ -101,9 +101,8 @@ Implemented in `app/services/estimate.py`:
 
 1. Collect reports with confirmed first interview and reinterview dates
 2. Compute calendar-day gaps
-3. Apply min/max gaps to the owner first interview date from `owner.yaml`
-4. Find holidays overlapping the window
-5. Display sample size and timestamps
+3. Publish the observed minimum and maximum gaps with sample size
+4. Optionally project a window in the browser when a visitor enters their own first interview date locally (never stored on the server)
 
 The estimate is a provisional mathematical estimate based on limited community reports. It is not an official embassy timeline.
 

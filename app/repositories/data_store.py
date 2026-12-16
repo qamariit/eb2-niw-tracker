@@ -13,7 +13,7 @@ from app.models.checklist import ChecklistConfig, ChecklistItem
 from app.models.experience import Experience, PendingVoiceNotes, PendingVoiceReport
 from app.models.group import InterviewGroup
 from app.models.holiday import Holiday, HolidaysConfig
-from app.models.owner import OwnerConfig
+from app.models.owner import SiteConfig
 from app.models.questions import PracticeQuestion, QuestionsConfig
 from app.models.reinterview import ReinterviewReport
 from app.models.tips import Tip, TipsConfig
@@ -31,7 +31,9 @@ logger = logging.getLogger(__name__)
 class LoadedData:
     """Immutable snapshot of all validated application data."""
 
-    owner: OwnerConfig
+    site: SiteConfig
+    # Alias retained for templates/tests that still expect `.owner`.
+    owner: SiteConfig
     holidays: list[Holiday]
     checklist: list[ChecklistItem]
     questions: list[PracticeQuestion]
@@ -62,7 +64,7 @@ class DataStore:
 
     def _paths(self) -> dict[str, Path]:
         return {
-            "owner": self.data_dir / "config" / "owner.yaml",
+            "site": self.data_dir / "config" / "site.yaml",
             "holidays": self.data_dir / "config" / "holidays.yaml",
             "checklist": self.data_dir / "config" / "checklist.yaml",
             "questions": self.data_dir / "config" / "questions.yaml",
@@ -100,9 +102,9 @@ class DataStore:
         warnings: list[str] = []
 
         try:
-            owner = parse_model(paths["owner"], OwnerConfig)
+            site = parse_model(paths["site"], SiteConfig)
         except YamlLoadError as exc:
-            raise RuntimeError(f"Owner configuration is required: {exc}") from exc
+            raise RuntimeError(f"Site configuration is required: {exc}") from exc
 
         holidays: list[Holiday] = []
         try:
@@ -171,7 +173,8 @@ class DataStore:
         if errors:
             logger.warning("Loaded data with %s validation error(s)", len(errors))
         return LoadedData(
-            owner=owner,
+            site=site,
+            owner=site,
             holidays=holidays,
             checklist=checklist,
             questions=questions,
@@ -225,8 +228,11 @@ class DataStore:
         return warnings
 
     # Convenience accessors used by routes/services
-    def get_owner(self) -> OwnerConfig:
-        return self.get_data().owner
+    def get_owner(self) -> SiteConfig:
+        return self.get_data().site
+
+    def get_site(self) -> SiteConfig:
+        return self.get_data().site
 
     def list_holidays(self) -> list[Holiday]:
         return self.get_data().holidays

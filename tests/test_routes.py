@@ -28,10 +28,13 @@ def test_dashboard_contains_key_figures(client: TestClient) -> None:
     response = client.get("/")
     text = response.text
     assert "EB2 NIW Interview Tracker" in text
-    assert "Personal estimate" in text
+    assert "Community gap estimate" in text
     assert "304" in text
     assert "339" in text
-    assert "13 Mar 2027" in text or "13 March 2027" in text or "2027-03-13" in text
+    assert "does not store personal case dates" in text
+    assert "Priority date" not in text or "owner first interview" not in text.lower()
+    assert "2024-06-28" not in text
+    assert "26 Nov 2025" not in text and "2025-11-26" not in text
 
 
 def test_tracker_filters_and_search(client: TestClient) -> None:
@@ -79,7 +82,8 @@ def test_timeline_can_hide_holidays(client: TestClient) -> None:
     without = client.get("/timeline", params={"holidays": "0"})
     assert "Holiday: Christmas" in with_holidays.text
     assert "Holiday: Christmas" not in without.text
-    assert "Provisional estimated reinterview window" in without.text
+    assert "Owner first interview" not in without.text
+    assert "Priority date" not in without.text
 
 
 def test_custom_404(client: TestClient) -> None:
@@ -93,6 +97,7 @@ def test_custom_404(client: TestClient) -> None:
 
 def test_api_endpoints(client: TestClient) -> None:
     endpoints = [
+        "/api/site",
         "/api/owner",
         "/api/holidays",
         "/api/groups",
@@ -115,14 +120,26 @@ def test_api_endpoints(client: TestClient) -> None:
         assert response.headers["content-type"].startswith("application/json")
 
 
+def test_api_site_has_no_personal_dates(client: TestClient) -> None:
+    payload = client.get("/api/site").json()
+    assert "priority_date" not in payload
+    assert "documentarily_qualified" not in payload
+    assert "first_interview" not in payload
+    assert payload["embassy"] == "US Embassy Islamabad"
+
+
 def test_api_estimate_matches_service(client: TestClient) -> None:
     payload = client.get("/api/estimate").json()
     assert payload["available"] is True
     assert payload["min_gap_days"] == 304
     assert payload["max_gap_days"] == 339
-    assert payload["earliest_estimated_date"] == "2027-02-06"
-    assert payload["latest_estimated_date"] == "2027-03-13"
     assert payload["sample_size"] == 6
+    assert payload["earliest_estimated_date"] is None
+    assert payload["latest_estimated_date"] is None
+
+    projected = client.get("/api/estimate", params={"first_interview": "2026-04-08"}).json()
+    assert projected["earliest_estimated_date"] == "2027-02-06"
+    assert projected["latest_estimated_date"] == "2027-03-13"
 
 
 def test_security_headers_present(client: TestClient) -> None:

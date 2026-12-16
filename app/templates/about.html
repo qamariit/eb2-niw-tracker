@@ -4,7 +4,7 @@
   <h1>About this tracker</h1>
   <p class="lede">
     An independent community resource for EB2 NIW applicants following interview and
-    reinterview activity reported around {{ owner.embassy }}.
+    reinterview activity reported around {{ site.embassy }}.
   </p>
 </section>
 
@@ -24,7 +24,8 @@
     <p>
       Help applicants track community-reported reinterview emails, interview experiences,
       case milestones, provisional reinterview windows, embassy holidays, and preparation
-      resources—without inventing missing dates or outcomes.
+      resources—without inventing missing dates or outcomes, and without collecting personal
+      case files from visitors.
     </p>
   </article>
 
@@ -43,13 +44,12 @@
     <ol class="bullet-list">
       <li>Collect reports with confirmed first interview and reinterview dates.</li>
       <li>Calculate calendar-day gaps for each valid report.</li>
-      <li>Apply the observed minimum and maximum gaps to the owner first interview date from <code>owner.yaml</code>.</li>
-      <li>Identify holidays that overlap the resulting window.</li>
-      <li>Show sample size and last updated timestamp with the result.</li>
+      <li>Publish the observed minimum and maximum gaps with the sample size.</li>
+      <li>Optionally project a window in the browser when a visitor enters their own first interview date locally.</li>
     </ol>
     <p>
-      Reports without confirmed reinterview dates are excluded. Owner dates are never mixed into
-      community gap samples. Social media post dates are never treated as interview dates.
+      Reports without confirmed reinterview dates are excluded. The server does not store
+      visitor personal case dates. Social media post dates are never treated as interview dates.
     </p>
   </article>
 
@@ -67,9 +67,11 @@
   <article class="card">
     <h2>Privacy policy</h2>
     <p>
-      This site does not collect passport numbers, case numbers, medical documents, or other
-      sensitive immigration identifiers. The preparation checklist stores completion state only
-      in the browser’s localStorage. There are no unnecessary tracking cookies.
+      This site does not collect passport numbers, case numbers, medical documents, priority
+      dates, or other sensitive immigration identifiers from visitors. Site configuration
+      contains only public tracker settings. The preparation checklist and optional estimate
+      calculator store values only in the browser’s localStorage. There are no unnecessary
+      tracking cookies.
     </p>
   </article>
 </section>

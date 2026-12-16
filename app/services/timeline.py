@@ -11,12 +11,10 @@ from app.models.estimate import EstimateResult
 from app.models.experience import Experience
 from app.models.group import InterviewGroup
 from app.models.holiday import Holiday
-from app.models.owner import OwnerConfig
 from app.models.reinterview import ReinterviewReport
 
 
 class TimelineEventType(str, Enum):
-    OWNER = "owner"
     GROUP = "group"
     REINTERVIEW_EMAIL = "reinterview_email"
     EXPERIENCE = "experience"
@@ -43,7 +41,6 @@ class TimelineEvent(BaseModel):
 
 
 def build_timeline(
-    owner: OwnerConfig,
     groups: list[InterviewGroup],
     reports: list[ReinterviewReport],
     experiences: list[Experience],
@@ -52,42 +49,9 @@ def build_timeline(
     *,
     include_holidays: bool = True,
 ) -> list[TimelineEvent]:
-    """Assemble a chronological timeline from all validated sources."""
+    """Assemble a chronological timeline from community and public sources."""
+    _ = estimate  # Kept for API compatibility; personal windows are not stored events.
     events: list[TimelineEvent] = []
-
-    events.append(
-        TimelineEvent(
-            id="owner-pd",
-            date=owner.priority_date,
-            title="Priority date",
-            description=f"{owner.immigration_category} priority date.",
-            event_type=TimelineEventType.OWNER,
-            is_verified=True,
-            icon="flag",
-        )
-    )
-    events.append(
-        TimelineEvent(
-            id="owner-dq",
-            date=owner.documentarily_qualified,
-            title="Documentarily qualified",
-            description="Case marked documentarily qualified.",
-            event_type=TimelineEventType.OWNER,
-            is_verified=True,
-            icon="check",
-        )
-    )
-    events.append(
-        TimelineEvent(
-            id="owner-interview",
-            date=owner.first_interview,
-            title="Owner first interview",
-            description=f"First interview at {owner.embassy}.",
-            event_type=TimelineEventType.OWNER,
-            is_verified=True,
-            icon="user",
-        )
-    )
 
     for group in groups:
         precision = (
@@ -195,23 +159,7 @@ def build_timeline(
             )
         )
 
-    if estimate.available and estimate.earliest_estimated_date and estimate.latest_estimated_date:
-        events.append(
-            TimelineEvent(
-                id="estimate-window",
-                date=estimate.earliest_estimated_date,
-                end_date=estimate.latest_estimated_date,
-                title="Provisional estimated reinterview window",
-                description=(
-                    f"Mathematical estimate from {estimate.sample_size} community report(s). "
-                    "Not an official embassy timeline."
-                ),
-                event_type=TimelineEventType.ESTIMATE,
-                is_estimate=True,
-                is_approximate=True,
-                icon="calendar",
-            )
-        )
+    # Projected estimate windows are visitor-specific and are not stored as timeline events.
 
     if include_holidays:
         for holiday in holidays:

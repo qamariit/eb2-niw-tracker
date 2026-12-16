@@ -14,8 +14,9 @@ from app.repositories.yaml_loader import YamlLoadError, parse_model
 def test_seed_yaml_loads_without_errors(store: DataStore) -> None:
     data = store.get_data()
     assert data.load_errors == []
-    assert data.owner.immigration_category == "EB2 NIW"
-    assert data.owner.first_interview.isoformat() == "2026-04-08"
+    assert data.site.immigration_category == "EB2 NIW"
+    assert data.site.embassy == "US Embassy Islamabad"
+    assert "first_interview" not in data.site.model_fields
     assert len(data.reinterviews) == 7
     assert len(data.experiences) == 5
     assert len(data.groups) == 4
@@ -52,9 +53,7 @@ def test_invalid_pydantic_record_identifies_file(tmp_path: Path) -> None:
     assert "0009.yaml" in str(exc.value)
 
 
-def test_invalid_records_are_not_silently_discarded(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_invalid_records_are_not_silently_discarded(tmp_path: Path) -> None:
     data_dir = tmp_path / "data"
     for name in [
         "config",
@@ -66,16 +65,13 @@ def test_invalid_records_are_not_silently_discarded(
     ]:
         (data_dir / name).mkdir(parents=True)
 
-    # Copy minimal valid owner/config from real data by writing stubs
-    (data_dir / "config" / "owner.yaml").write_text(
+    (data_dir / "config" / "site.yaml").write_text(
         "\n".join(
             [
                 "immigration_category: EB2 NIW",
-                "priority_date: 2024-06-28",
-                "documentarily_qualified: 2025-11-26",
-                "first_interview: 2026-04-08",
                 "embassy: US Embassy Islamabad",
                 "timezone: Asia/Karachi",
+                "site_name: Test Tracker",
             ]
         ),
         encoding="utf-8",
