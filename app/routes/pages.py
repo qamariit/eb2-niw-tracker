@@ -279,6 +279,31 @@ async def prep(request: Request) -> HTMLResponse:
     )
 
 
+@router.get("/board", response_class=HTMLResponse)
+async def responses_board(request: Request) -> HTMLResponse:
+    """Colored community responses-by-date board."""
+    data = get_data_store().get_data()
+    board = data.responses_board
+    chart_labels = []
+    chart_values = []
+    if board is not None:
+        chart_labels = [month.label for month in board.months]
+        chart_values = [month.count for month in board.months]
+    return templates.TemplateResponse(
+        request,
+        "board.html",
+        _page_context(
+            request,
+            title="Responses by Date",
+            description="Colored community response-form board by interview date and location.",
+            active="board",
+            board=board,
+            chart_labels=chart_labels,
+            chart_values=chart_values,
+        ),
+    )
+
+
 @router.get("/about", response_class=HTMLResponse)
 async def about(request: Request) -> HTMLResponse:
     """About, methodology, privacy, and disclaimer."""

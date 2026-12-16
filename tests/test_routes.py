@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 PAGES = [
     "/",
+    "/board",
     "/tracker",
     "/timeline",
     "/experiences",
@@ -156,3 +157,21 @@ def test_sitemap_and_robots(client: TestClient) -> None:
     assert "<urlset" in sitemap.text
     assert "/prep" in sitemap.text
     assert "/experiences/nazeem-baig" in sitemap.text
+
+
+def test_responses_board_page(client: TestClient) -> None:
+    response = client.get("/board")
+    assert response.status_code == 200
+    assert "All Responses by Date" in response.text
+    assert "177" in response.text
+    assert "Islamabad" in response.text
+    assert "Other" in response.text
+    assert "April 2026" in response.text
+
+
+def test_api_responses_board(client: TestClient) -> None:
+    payload = client.get("/api/responses").json()
+    assert payload["board"]["total_responses"] == 177
+    assert payload["board"]["location_totals"]["Islamabad"] == 173
+    assert payload["board"]["location_totals"]["Other"] == 4
+    assert len(payload["board"]["months"]) == 16

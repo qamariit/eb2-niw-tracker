@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="/static/css/board.css">
+<script src="/static/js/chart.umd.min.js" defer></script>
+<script src="/static/js/board-chart.js" defer></script>
+{% endblock %}
+{% block content %}
+<div class="board-shell">
+  {% if not board %}
+  <section class="container page-hero">
+    <h1>Responses by Date</h1>
+    <p class="empty">No responses board data is loaded yet.</p>
+  </section>
+  {% else %}
+  <section class="container board-hero">
+    <p class="board-eyebrow">Response form · date-wise summary</p>
+    <h1>{{ board.title }}</h1>
+    <p class="board-lede">{{ board.subtitle }}</p>
+  </section>
+
+  <section class="container board-stats" aria-label="Board summary">
+    <article class="board-stat board-stat-primary">
+      <p class="board-stat-label">Total Responses</p>
+      <p class="board-stat-value">{{ board.total_responses }}</p>
+    </article>
+    <article class="board-stat">
+      <p class="board-stat-label">Earliest Date</p>
+      <p class="board-stat-value board-stat-date">{{ board.earliest_date | format_date }}</p>
+    </article>
+    <article class="board-stat">
+      <p class="board-stat-label">Latest Date</p>
+      <p class="board-stat-value board-stat-date">{{ board.latest_date | format_date }}</p>
+    </article>
+    <article class="board-stat board-stat-locations">
+      <p class="board-stat-label">Location Breakdown</p>
+      <div class="location-legend">
+        {% for name, count in board.location_totals.items() %}
+        <span class="location-chip location-{{ name | lower }}">{{ name }} {{ count }}</span>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+
+  <section class="container">
+    <article class="board-chart-card">
+      <h2>Responses by month</h2>
+      <p class="board-muted" id="board-chart-summary">
+        Monthly totals for {{ board.total_responses }} community response-form entries.
+      </p>
+      <canvas
+        id="board-chart"
+        aria-describedby="board-chart-summary"
+        height="120"
+        data-labels='[{% for label in chart_labels %}"{{ label }}"{% if not loop.last %},{% endif %}{% endfor %}]'
+        data-values='[{% for value in chart_values %}{{ value }}{% if not loop.last %},{% endif %}{% endfor %}]'
+      ></canvas>
+    </article>
+  </section>
+
+  <section class="container board-months" aria-label="Responses by month">
+    {% for month in board.months %}
+    <article class="month-card">
+      <header class="month-card-head">
+        <h2>{{ month.label }}</h2>
+        <span class="month-count">{{ month.count }} response{% if month.count != 1 %}s{% endif %}</span>
+      </header>
+      <ul class="response-list">
+        {% for entry in month.entries %}
+        <li>
+          <span class="response-id">#{{ entry.id }}</span>
+          <time datetime="{{ entry.date.isoformat() }}">{{ entry.date | format_date }}</time>
+          <span class="location-chip location-{{ entry.location | lower }}">{{ entry.location }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </section>
+
+  {% if board.source_notes %}
+  <section class="container">
+    <p class="board-source">{{ board.source_notes }}</p>
+  </section>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

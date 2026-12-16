@@ -198,9 +198,22 @@ async def api_dashboard() -> dict:
     }
 
 
+@router.get("/responses")
+async def api_responses() -> dict:
+    data = get_data_store().get_data()
+    board = data.responses_board
+    if board is None:
+        raise HTTPException(status_code=404, detail="Responses board not loaded")
+    return {
+        "board": board.model_dump(mode="json"),
+        "updated_at": data.data_updated_at.isoformat(),
+    }
+
+
 @router.get("/meta")
 async def api_meta() -> dict:
     data = get_data_store().get_data()
+    board = data.responses_board
     return {
         "updated_at": data.data_updated_at.isoformat(),
         "loaded_at": data.loaded_at.isoformat(),
@@ -212,5 +225,6 @@ async def api_meta() -> dict:
             "experiences": len(data.experiences),
             "pending": len(data.pending),
             "holidays": len(data.holidays),
+            "responses": board.total_responses if board else 0,
         },
     }

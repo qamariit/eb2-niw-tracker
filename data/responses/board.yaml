@@ -1,0 +1,253 @@
+title: All Responses by Date
+subtitle: Every response listed in ascending order, from the earliest date to the latest.
+source_notes: >-
+  Digitized from the community response-form date summary shared on 30 November 2026.
+  Location tags are Islamabad or Other. Exact day values follow the source board where readable.
+total_responses: 177
+earliest_date: 2025-03-24
+latest_date: 2026-08-30
+location_totals:
+  Islamabad: 173
+  Other: 4
+months:
+  - id: 2025-03
+    label: March 2025
+    year: 2025
+    entries:
+      - {id: "01", date: 2025-03-24, location: Islamabad}
+      - {id: "02", date: 2025-03-24, location: Islamabad}
+  - id: 2025-04
+    label: April 2025
+    year: 2025
+    entries:
+      - {id: "03", date: 2025-04-13, location: Islamabad}
+      - {id: "04", date: 2025-04-28, location: Islamabad}
+  - id: 2025-06
+    label: June 2025
+    year: 2025
+    entries:
+      - {id: "05", date: 2025-06-09, location: Islamabad}
+      - {id: "06", date: 2025-06-23, location: Islamabad}
+  - id: 2025-07
+    label: July 2025
+    year: 2025
+    entries:
+      - {id: "07", date: 2025-07-16, location: Other}
+  - id: 2025-08
+    label: August 2025
+    year: 2025
+    entries:
+      - {id: "08", date: 2025-08-20, location: Islamabad}
+  - id: 2025-10
+    label: October 2025
+    year: 2025
+    entries:
+      - {id: "09", date: 2025-10-26, location: Islamabad}
+  - id: 2025-11
+    label: November 2025
+    year: 2025
+    entries:
+      - {id: "10", date: 2025-11-04, location: Islamabad}
+      - {id: "11", date: 2025-11-23, location: Islamabad}
+  - id: 2025-12
+    label: December 2025
+    year: 2025
+    entries:
+      - {id: "12", date: 2025-12-17, location: Islamabad}
+      - {id: "13", date: 2025-12-23, location: Islamabad}
+      - {id: "14", date: 2025-12-31, location: Islamabad}
+      - {id: "15", date: 2025-12-31, location: Islamabad}
+  - id: 2026-01
+    label: January 2026
+    year: 2026
+    entries:
+      - {id: "16", date: 2026-01-16, location: Islamabad}
+      - {id: "17", date: 2026-01-16, location: Islamabad}
+      - {id: "18", date: 2026-01-16, location: Other}
+      - {id: "19", date: 2026-01-23, location: Islamabad}
+      - {id: "20", date: 2026-01-23, location: Islamabad}
+      - {id: "21", date: 2026-01-29, location: Islamabad}
+      - {id: "22", date: 2026-01-29, location: Islamabad}
+      - {id: "23", date: 2026-01-29, location: Islamabad}
+      - {id: "24", date: 2026-01-29, location: Islamabad}
+      - {id: "25", date: 2026-01-30, location: Islamabad}
+  - id: 2026-02
+    label: February 2026
+    year: 2026
+    entries:
+      - {id: "26", date: 2026-02-02, location: Islamabad}
+      - {id: "27", date: 2026-02-02, location: Islamabad}
+      - {id: "28", date: 2026-02-02, location: Islamabad}
+      - {id: "29", date: 2026-02-03, location: Islamabad}
+      - {id: "30", date: 2026-02-06, location: Islamabad}
+      - {id: "31", date: 2026-02-06, location: Islamabad}
+      - {id: "32", date: 2026-02-06, location: Islamabad}
+      - {id: "33", date: 2026-02-09, location: Islamabad}
+      - {id: "34", date: 2026-02-17, location: Islamabad}
+      - {id: "35", date: 2026-02-17, location: Islamabad}
+      - {id: "36", date: 2026-02-17, location: Islamabad}
+      - {id: "37", date: 2026-02-17, location: Islamabad}
+      - {id: "38", date: 2026-02-17, location: Islamabad}
+      - {id: "39", date: 2026-02-17, location: Islamabad}
+      - {id: "40", date: 2026-02-17, location: Islamabad}
+      - {id: "41", date: 2026-02-17, location: Islamabad}
+      - {id: "42", date: 2026-02-17, location: Islamabad}
+      - {id: "43", date: 2026-02-18, location: Islamabad}
+      - {id: "44", date: 2026-02-19, location: Other}
+      - {id: "45", date: 2026-02-20, location: Islamabad}
+      - {id: "46", date: 2026-02-27, location: Islamabad}
+      - {id: "47", date: 2026-02-27, location: Islamabad}
+      - {id: "48", date: 2026-02-27, location: Islamabad}
+  - id: 2026-03
+    label: March 2026
+    year: 2026
+    entries:
+      - {id: "49", date: 2026-03-17, location: Islamabad}
+      - {id: "50", date: 2026-03-24, location: Islamabad}
+      - {id: "51", date: 2026-03-24, location: Islamabad}
+      - {id: "52", date: 2026-03-24, location: Islamabad}
+      - {id: "53", date: 2026-03-24, location: Islamabad}
+      - {id: "54", date: 2026-03-24, location: Islamabad}
+      - {id: "55", date: 2026-03-24, location: Islamabad}
+      - {id: "56", date: 2026-03-24, location: Islamabad}
+      - {id: "57", date: 2026-03-24, location: Islamabad}
+      - {id: "58", date: 2026-03-27, location: Islamabad}
+      - {id: "59", date: 2026-03-27, location: Islamabad}
+      - {id: "60", date: 2026-03-30, location: Islamabad}
+      - {id: "61", date: 2026-03-30, location: Islamabad}
+      - {id: "62", date: 2026-03-30, location: Islamabad}
+      - {id: "63", date: 2026-03-31, location: Islamabad}
+      - {id: "64", date: 2026-03-31, location: Islamabad}
+      - {id: "65", date: 2026-03-31, location: Islamabad}
+      - {id: "66", date: 2026-03-31, location: Islamabad}
+      - {id: "67", date: 2026-03-31, location: Islamabad}
+      - {id: "68", date: 2026-03-31, location: Islamabad}
+      - {id: "69", date: 2026-03-31, location: Islamabad}
+      - {id: "70", date: 2026-03-31, location: Islamabad}
+      - {id: "71", date: 2026-03-31, location: Islamabad}
+      - {id: "72", date: 2026-03-31, location: Islamabad}
+  - id: 2026-04
+    label: April 2026
+    year: 2026
+    entries:
+      - {id: "73", date: 2026-04-02, location: Islamabad}
+      - {id: "74", date: 2026-04-03, location: Islamabad}
+      - {id: "75", date: 2026-04-03, location: Islamabad}
+      - {id: "76", date: 2026-04-03, location: Islamabad}
+      - {id: "77", date: 2026-04-07, location: Islamabad}
+      - {id: "78", date: 2026-04-08, location: Islamabad}
+      - {id: "79", date: 2026-04-08, location: Islamabad}
+      - {id: "80", date: 2026-04-08, location: Islamabad}
+      - {id: "81", date: 2026-04-08, location: Islamabad}
+      - {id: "82", date: 2026-04-08, location: Islamabad}
+      - {id: "83", date: 2026-04-08, location: Islamabad}
+      - {id: "84", date: 2026-04-08, location: Islamabad}
+      - {id: "85", date: 2026-04-08, location: Islamabad}
+      - {id: "86", date: 2026-04-08, location: Islamabad}
+      - {id: "87", date: 2026-04-13, location: Islamabad}
+      - {id: "88", date: 2026-04-13, location: Islamabad}
+      - {id: "89", date: 2026-04-14, location: Islamabad}
+      - {id: "90", date: 2026-04-17, location: Islamabad}
+      - {id: "91", date: 2026-04-17, location: Islamabad}
+      - {id: "92", date: 2026-04-17, location: Islamabad}
+      - {id: "93", date: 2026-04-17, location: Islamabad}
+      - {id: "94", date: 2026-04-17, location: Islamabad}
+      - {id: "95", date: 2026-04-17, location: Islamabad}
+      - {id: "96", date: 2026-04-17, location: Islamabad}
+      - {id: "97", date: 2026-04-20, location: Islamabad}
+      - {id: "98", date: 2026-04-20, location: Islamabad}
+      - {id: "99", date: 2026-04-20, location: Islamabad}
+      - {id: "100", date: 2026-04-20, location: Islamabad}
+      - {id: "101", date: 2026-04-21, location: Islamabad}
+      - {id: "102", date: 2026-04-21, location: Islamabad}
+      - {id: "103", date: 2026-04-21, location: Islamabad}
+      - {id: "104", date: 2026-04-21, location: Islamabad}
+      - {id: "105", date: 2026-04-21, location: Islamabad}
+      - {id: "106", date: 2026-04-21, location: Islamabad}
+      - {id: "107", date: 2026-04-21, location: Islamabad}
+      - {id: "108", date: 2026-04-21, location: Islamabad}
+      - {id: "109", date: 2026-04-21, location: Islamabad}
+      - {id: "110", date: 2026-04-21, location: Islamabad}
+      - {id: "111", date: 2026-04-21, location: Islamabad}
+      - {id: "112", date: 2026-04-27, location: Islamabad}
+      - {id: "113", date: 2026-04-28, location: Islamabad}
+      - {id: "114", date: 2026-04-28, location: Islamabad}
+      - {id: "115", date: 2026-04-28, location: Islamabad}
+      - {id: "116", date: 2026-04-28, location: Islamabad}
+      - {id: "117", date: 2026-04-28, location: Islamabad}
+      - {id: "118", date: 2026-04-28, location: Islamabad}
+      - {id: "119", date: 2026-04-28, location: Islamabad}
+      - {id: "120", date: 2026-04-28, location: Islamabad}
+      - {id: "121", date: 2026-04-28, location: Islamabad}
+      - {id: "122", date: 2026-04-28, location: Islamabad}
+      - {id: "123", date: 2026-04-28, location: Islamabad}
+      - {id: "124", date: 2026-04-28, location: Islamabad}
+      - {id: "125", date: 2026-04-30, location: Islamabad}
+      - {id: "126", date: 2026-04-30, location: Islamabad}
+  - id: 2026-05
+    label: May 2026
+    year: 2026
+    entries:
+      - {id: "127", date: 2026-05-04, location: Islamabad}
+      - {id: "128", date: 2026-05-05, location: Islamabad}
+      - {id: "129", date: 2026-05-05, location: Islamabad}
+      - {id: "130", date: 2026-05-05, location: Islamabad}
+      - {id: "131", date: 2026-05-05, location: Islamabad}
+      - {id: "132", date: 2026-05-06, location: Islamabad}
+      - {id: "133", date: 2026-05-06, location: Islamabad}
+      - {id: "134", date: 2026-05-06, location: Islamabad}
+      - {id: "135", date: 2026-05-06, location: Islamabad}
+      - {id: "136", date: 2026-05-06, location: Islamabad}
+      - {id: "137", date: 2026-05-06, location: Islamabad}
+      - {id: "138", date: 2026-05-07, location: Islamabad}
+      - {id: "139", date: 2026-05-07, location: Islamabad}
+      - {id: "140", date: 2026-05-07, location: Islamabad}
+      - {id: "141", date: 2026-05-07, location: Other}
+      - {id: "142", date: 2026-05-08, location: Islamabad}
+      - {id: "143", date: 2026-05-08, location: Islamabad}
+      - {id: "144", date: 2026-05-08, location: Islamabad}
+      - {id: "145", date: 2026-05-19, location: Islamabad}
+      - {id: "146", date: 2026-05-19, location: Islamabad}
+      - {id: "147", date: 2026-05-21, location: Islamabad}
+  - id: 2026-06
+    label: June 2026
+    year: 2026
+    entries:
+      - {id: "148", date: 2026-06-01, location: Islamabad}
+      - {id: "149", date: 2026-06-02, location: Islamabad}
+      - {id: "150", date: 2026-06-02, location: Islamabad}
+      - {id: "151", date: 2026-06-09, location: Islamabad}
+      - {id: "152", date: 2026-06-15, location: Islamabad}
+      - {id: "153", date: 2026-06-15, location: Islamabad}
+      - {id: "154", date: 2026-06-15, location: Islamabad}
+      - {id: "155", date: 2026-06-15, location: Islamabad}
+      - {id: "156", date: 2026-06-16, location: Islamabad}
+      - {id: "157", date: 2026-06-16, location: Islamabad}
+      - {id: "158", date: 2026-06-29, location: Islamabad}
+      - {id: "159", date: 2026-06-29, location: Islamabad}
+      - {id: "160", date: 2026-06-29, location: Islamabad}
+      - {id: "161", date: 2026-06-30, location: Islamabad}
+  - id: 2026-07
+    label: July 2026
+    year: 2026
+    entries:
+      - {id: "162", date: 2026-07-07, location: Islamabad}
+      - {id: "163", date: 2026-07-07, location: Islamabad}
+      - {id: "164", date: 2026-07-08, location: Islamabad}
+      - {id: "165", date: 2026-07-08, location: Islamabad}
+      - {id: "166", date: 2026-07-09, location: Islamabad}
+      - {id: "167", date: 2026-07-09, location: Islamabad}
+      - {id: "168", date: 2026-07-17, location: Islamabad}
+      - {id: "169", date: 2026-07-21, location: Islamabad}
+      - {id: "170", date: 2026-07-21, location: Islamabad}
+  - id: 2026-08
+    label: August 2026
+    year: 2026
+    entries:
+      - {id: "171", date: 2026-08-05, location: Islamabad}
+      - {id: "172", date: 2026-08-06, location: Islamabad}
+      - {id: "173", date: 2026-08-12, location: Islamabad}
+      - {id: "174", date: 2026-08-12, location: Islamabad}
+      - {id: "175", date: 2026-08-18, location: Islamabad}
+      - {id: "176", date: 2026-08-27, location: Islamabad}
+      - {id: "177", date: 2026-08-30, location: Islamabad}

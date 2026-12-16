@@ -16,6 +16,7 @@ from app.models.holiday import Holiday, HolidaysConfig
 from app.models.owner import SiteConfig
 from app.models.questions import PracticeQuestion, QuestionsConfig
 from app.models.reinterview import ReinterviewReport
+from app.models.responses import ResponsesBoard
 from app.models.tips import Tip, TipsConfig
 from app.repositories.yaml_loader import (
     YamlLoadError,
@@ -42,6 +43,7 @@ class LoadedData:
     reinterviews: list[ReinterviewReport]
     experiences: list[Experience]
     pending: list[PendingVoiceReport]
+    responses_board: ResponsesBoard | None = None
     load_errors: list[str] = field(default_factory=list)
     duplicate_warnings: list[str] = field(default_factory=list)
     loaded_at: datetime = field(default_factory=lambda: datetime.now(UTC))
@@ -73,6 +75,7 @@ class DataStore:
             "reinterviews": self.data_dir / "reinterviews",
             "experiences": self.data_dir / "experiences",
             "pending": self.data_dir / "pending" / "voice-notes.yaml",
+            "responses": self.data_dir / "responses" / "board.yaml",
         }
 
     def _current_mtime(self) -> float:
@@ -167,6 +170,13 @@ class DataStore:
         except YamlLoadError as exc:
             errors.append(str(exc))
 
+        responses_board: ResponsesBoard | None = None
+        if paths["responses"].exists():
+            try:
+                responses_board = parse_model(paths["responses"], ResponsesBoard)
+            except YamlLoadError as exc:
+                errors.append(str(exc))
+
         warnings.extend(self._detect_duplicates(reinterviews, experiences, groups))
 
         updated_at = datetime.fromtimestamp(self._current_mtime(), tz=UTC)
@@ -183,6 +193,7 @@ class DataStore:
             reinterviews=reinterviews,
             experiences=experiences,
             pending=pending,
+            responses_board=responses_board,
             load_errors=errors,
             duplicate_warnings=warnings,
             loaded_at=datetime.now(UTC),
@@ -269,6 +280,9 @@ class DataStore:
 
     def list_tips(self) -> list[Tip]:
         return self.get_data().tips
+
+    def get_responses_board(self) -> ResponsesBoard | None:
+        return self.get_data().responses_board
 
 
 _store: DataStore | None = None

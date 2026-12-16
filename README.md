@@ -6,7 +6,8 @@ All dashboard figures, charts, tables, timelines, and estimates are derived from
 
 ## Features
 
-- Dashboard with group status, personal provisional estimate, and latest updates
+- Dashboard with group status, community gap estimate, and latest updates
+- Colored responses-by-date board (`/board`) matching the community summary layout
 - Searchable reinterview tracker with gap chart
 - Timeline of community reports, experiences, and holidays
 - Interview experience pages plus pending voice-note queue

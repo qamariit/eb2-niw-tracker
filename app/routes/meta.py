@@ -36,6 +36,7 @@ async def sitemap(request: Request) -> Response:
     data = get_data_store().get_data()
     paths = [
         "/",
+        "/board",
         "/tracker",
         "/timeline",
         "/experiences",

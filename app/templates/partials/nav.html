@@ -21,6 +21,7 @@
     </button>
     <nav id="site-nav" class="site-nav" :class="{ 'is-open': open }" aria-label="Primary">
       <a href="/" class="{{ 'is-active' if active_page == 'dashboard' else '' }}">Dashboard</a>
+      <a href="/board" class="{{ 'is-active' if active_page == 'board' else '' }}">Responses</a>
       <a href="/tracker" class="{{ 'is-active' if active_page == 'tracker' else '' }}">Tracker</a>
       <a href="/timeline" class="{{ 'is-active' if active_page == 'timeline' else '' }}">Timeline</a>
       <a href="/experiences" class="{{ 'is-active' if active_page == 'experiences' else '' }}">Experiences</a>
