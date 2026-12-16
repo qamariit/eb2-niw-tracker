@@ -5,45 +5,38 @@ from __future__ import annotations
 from app.repositories.data_store import DataStore
 from app.services.estimate import calculate_community_estimate
 from app.services.gaps import build_gap_records
-from app.services.stats import build_dashboard
 from fastapi.testclient import TestClient
 
 
-def test_dashboard_tracker_timeline_api_share_same_source(
+def test_home_board_and_api_share_same_response_totals(
     client: TestClient, store: DataStore
 ) -> None:
     data = store.get_data()
-    gaps = build_gap_records(data.reinterviews)
-    estimate = calculate_community_estimate(
-        data.reinterviews, data.holidays, data_updated_at=data.data_updated_at
-    )
-    stats, group_views, dash_estimate, _ = build_dashboard(data)
+    board = data.responses_board
+    assert board is not None
 
-    dashboard = client.get("/")
-    tracker = client.get("/tracker")
-    timeline = client.get("/timeline")
-    api_dashboard = client.get("/api/dashboard").json()
+    home = client.get("/")
+    api = client.get("/api/responses").json()
+
+    assert board.total_responses == 177
+    assert api["board"]["total_responses"] == 177
+    assert "177" in home.text
+    assert "All Responses by Date" in home.text
+    assert str(board.location_totals["Islamabad"]) in home.text
+
+
+def test_gap_api_still_consistent(client: TestClient, store: DataStore) -> None:
+    data = store.get_data()
+    gaps = build_gap_records(data.reinterviews)
+    estimate = calculate_community_estimate(data.reinterviews, data.holidays)
     api_gaps = client.get("/api/gaps").json()
     api_estimate = client.get("/api/estimate").json()
 
-    assert stats.total_reinterview_reports == len(data.reinterviews)
-    assert api_dashboard["stats"]["total_reinterview_reports"] == len(data.reinterviews)
-    assert str(stats.total_reinterview_reports) in dashboard.text
-
     assert len(gaps) == len(api_gaps["items"]) == 6
-    assert dash_estimate.min_gap_days == estimate.min_gap_days == api_estimate["min_gap_days"]
-    assert "304" in dashboard.text and "304" in tracker.text
-    assert "Holiday: Christmas" in timeline.text or "Christmas" in timeline.text
-    assert api_estimate["earliest_estimated_date"] is None
-
-    done_groups = sum(1 for view in group_views if view.status.value == "done")
-    assert done_groups == api_dashboard["stats"]["groups_with_emails"] == 2
+    assert estimate.min_gap_days == api_estimate["min_gap_days"] == 304
 
 
 def test_missing_dates_never_rendered_as_zero_gap(client: TestClient) -> None:
-    response = client.get("/tracker")
-    assert "n/a" in response.text
-    assert "0001" in response.text
     api = client.get("/api/reinterviews").json()
     report_one = next(item for item in api["items"] if item["id"] == "0001")
     assert report_one["gap_days"] is None

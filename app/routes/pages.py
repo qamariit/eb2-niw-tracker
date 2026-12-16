@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 
 from app.repositories.data_store import get_data_store
 from app.services.estimate import calculate_community_estimate
 from app.services.gaps import build_gap_records
 from app.services.groups import compute_group_statuses
-from app.services.stats import build_dashboard
 from app.services.timeline import build_timeline
 from app.templating import templates
 
@@ -40,28 +39,34 @@ def _page_context(
     }
 
 
-@router.get("/", response_class=HTMLResponse)
-async def dashboard(request: Request) -> HTMLResponse:
-    """Overview dashboard."""
+def _responses_board_response(request: Request) -> HTMLResponse:
+    """Render the colored responses-by-date board."""
     data = get_data_store().get_data()
-    stats, group_views, estimate, latest = build_dashboard(data)
+    board = data.responses_board
+    chart_labels = []
+    chart_values = []
+    if board is not None:
+        chart_labels = [month.label for month in board.months]
+        chart_values = [month.count for month in board.months]
     return templates.TemplateResponse(
         request,
-        "dashboard.html",
+        "board.html",
         _page_context(
             request,
-            title="Dashboard",
-            description=(
-                "Community EB2 NIW interview and reinterview tracker for "
-                "US Embassy Islamabad applicants."
-            ),
-            active="dashboard",
-            stats=stats,
-            group_views=group_views,
-            estimate=estimate,
-            latest=latest,
+            title="Responses by Date",
+            description="Colored community response-form board by interview date and location.",
+            active="board",
+            board=board,
+            chart_labels=chart_labels,
+            chart_values=chart_values,
         ),
     )
+
+
+@router.get("/", response_class=HTMLResponse)
+async def home(request: Request) -> HTMLResponse:
+    """Home page shows the responses board only."""
+    return _responses_board_response(request)
 
 
 @router.get("/tracker", response_class=HTMLResponse)
@@ -280,28 +285,9 @@ async def prep(request: Request) -> HTMLResponse:
 
 
 @router.get("/board", response_class=HTMLResponse)
-async def responses_board(request: Request) -> HTMLResponse:
-    """Colored community responses-by-date board."""
-    data = get_data_store().get_data()
-    board = data.responses_board
-    chart_labels = []
-    chart_values = []
-    if board is not None:
-        chart_labels = [month.label for month in board.months]
-        chart_values = [month.count for month in board.months]
-    return templates.TemplateResponse(
-        request,
-        "board.html",
-        _page_context(
-            request,
-            title="Responses by Date",
-            description="Colored community response-form board by interview date and location.",
-            active="board",
-            board=board,
-            chart_labels=chart_labels,
-            chart_values=chart_values,
-        ),
-    )
+async def responses_board(request: Request) -> RedirectResponse:
+    """Legacy board URL redirects to the Responses home page."""
+    return RedirectResponse(url="/", status_code=307)
 
 
 @router.get("/about", response_class=HTMLResponse)

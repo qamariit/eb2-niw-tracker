@@ -34,16 +34,8 @@ async def sitemap(request: Request) -> Response:
     settings = get_settings()
     base = settings.base_url.rstrip("/")
     data = get_data_store().get_data()
-    paths = [
-        "/",
-        "/board",
-        "/tracker",
-        "/timeline",
-        "/experiences",
-        "/prep",
-        "/about",
-    ]
-    paths.extend(f"/experiences/{item.slug}" for item in data.experiences)
+    _ = data
+    paths = ["/"]
     urls = "\n".join(f"  <url><loc>{base}{path}</loc></url>" for path in paths)
     body = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

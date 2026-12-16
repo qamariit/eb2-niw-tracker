@@ -6,13 +6,6 @@ from fastapi.testclient import TestClient
 
 PAGES = [
     "/",
-    "/board",
-    "/tracker",
-    "/timeline",
-    "/experiences",
-    "/experiences/nazeem-baig",
-    "/prep",
-    "/about",
     "/healthz",
     "/robots.txt",
     "/sitemap.xml",
@@ -25,17 +18,17 @@ def test_all_pages_ok(client: TestClient) -> None:
         assert response.status_code == 200, path
 
 
-def test_dashboard_contains_key_figures(client: TestClient) -> None:
+def test_home_shows_responses_board(client: TestClient) -> None:
     response = client.get("/")
     text = response.text
-    assert "EB2 NIW Interview Tracker" in text
-    assert "Community gap estimate" in text
-    assert "304" in text
-    assert "339" in text
-    assert "does not store personal case dates" in text
-    assert "Priority date" not in text or "owner first interview" not in text.lower()
-    assert "2024-06-28" not in text
-    assert "26 Nov 2025" not in text and "2025-11-26" not in text
+    assert "All Responses by Date" in text
+    assert "177" in text
+    assert "Responses" in text
+    assert 'href="/tracker"' not in text
+    assert 'href="/timeline"' not in text
+    assert 'href="/experiences"' not in text
+    assert 'href="/prep"' not in text
+    assert 'href="/about"' not in text
 
 
 def test_tracker_filters_and_search(client: TestClient) -> None:
@@ -155,18 +148,22 @@ def test_sitemap_and_robots(client: TestClient) -> None:
     assert "Sitemap:" in robots.text
     sitemap = client.get("/sitemap.xml")
     assert "<urlset" in sitemap.text
-    assert "/prep" in sitemap.text
-    assert "/experiences/nazeem-baig" in sitemap.text
+    assert 'loc">http://testserver/</loc>' in sitemap.text or "http://testserver/" in sitemap.text
+    assert "/prep" not in sitemap.text
 
 
 def test_responses_board_page(client: TestClient) -> None:
-    response = client.get("/board")
+    response = client.get("/", follow_redirects=True)
     assert response.status_code == 200
     assert "All Responses by Date" in response.text
     assert "177" in response.text
     assert "Islamabad" in response.text
     assert "Other" in response.text
     assert "April 2026" in response.text
+
+    legacy = client.get("/board", follow_redirects=False)
+    assert legacy.status_code == 307
+    assert legacy.headers["location"] == "/"
 
 
 def test_api_responses_board(client: TestClient) -> None:
