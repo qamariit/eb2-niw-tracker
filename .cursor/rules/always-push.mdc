@@ -1,0 +1,15 @@
+---
+description: Always commit and push after completing updates
+alwaysApply: true
+---
+
+# Always push after updates
+
+After finishing any code or data change in this repository:
+
+1. Run the relevant checks if practical (for example `pytest` for app changes).
+2. Commit the changes with a clear message.
+3. Push to `origin` on the current branch without waiting to be asked.
+
+Do this by default for feature work, bug fixes, content updates, and config edits.
+Only skip the push if the user explicitly says not to push, or if secrets would be committed.
