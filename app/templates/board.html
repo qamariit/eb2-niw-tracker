@@ -116,7 +116,6 @@
             <th scope="col">Interview date</th>
             <th scope="col">Responses</th>
             <th scope="col">How far</th>
-            <th scope="col">Days before latest</th>
             <th scope="col">Reinterview email</th>
             <th scope="col">Locations</th>
             <th scope="col">IDs</th>
@@ -135,7 +134,6 @@
             <td data-label="How far">
               <span class="farness-chip farness-{{ group.farness }}">{{ group.farness_label }}</span>
             </td>
-            <td data-label="Days before latest">{{ group.days_from_latest }}</td>
             <td data-label="Reinterview email">
               {% if group.is_latest_reinterview_email_group %}
               <span class="email-status email-latest">Latest reported</span>
