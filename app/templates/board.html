@@ -59,6 +59,72 @@
     </article>
   </section>
 
+  {% if date_groups %}
+  <section class="container" aria-label="Interview date groups">
+    <div class="section-intro">
+      <h2>Groups by interview date</h2>
+      <p class="board-muted">
+        Each unique interview date is one group. “Farther back” means earlier in the overall
+        range ({{ board.earliest_date | format_date }} to {{ board.latest_date | format_date }}).
+      </p>
+    </div>
+    <div class="group-summary-grid">
+      <article class="board-stat">
+        <p class="board-stat-label">Interview date groups</p>
+        <p class="board-stat-value">{{ date_groups.total_groups }}</p>
+      </article>
+      <article class="board-stat far-stat">
+        <p class="board-stat-label">Farther back</p>
+        <p class="board-stat-value">{{ date_groups.far_groups }}</p>
+      </article>
+      <article class="board-stat mid-stat">
+        <p class="board-stat-label">Middle of the range</p>
+        <p class="board-stat-value">{{ date_groups.mid_groups }}</p>
+      </article>
+      <article class="board-stat recent-stat">
+        <p class="board-stat-label">Closer to latest</p>
+        <p class="board-stat-value">{{ date_groups.recent_groups }}</p>
+      </article>
+    </div>
+
+    <div class="date-group-table-wrap board-chart-card">
+      <table class="date-group-table">
+        <caption class="sr-only">Interview date groups with response counts and how far they sit</caption>
+        <thead>
+          <tr>
+            <th scope="col">Interview date</th>
+            <th scope="col">Responses</th>
+            <th scope="col">How far</th>
+            <th scope="col">Days before latest</th>
+            <th scope="col">Locations</th>
+            <th scope="col">IDs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for group in date_groups.groups %}
+          <tr class="farness-{{ group.farness }}">
+            <td data-label="Interview date">
+              <time datetime="{{ group.interview_date.isoformat() }}">{{ group.interview_date | format_date }}</time>
+            </td>
+            <td data-label="Responses"><strong>{{ group.response_count }}</strong></td>
+            <td data-label="How far">
+              <span class="farness-chip farness-{{ group.farness }}">{{ group.farness_label }}</span>
+            </td>
+            <td data-label="Days before latest">{{ group.days_from_latest }}</td>
+            <td data-label="Locations">
+              {% for name, count in group.location_counts.items() %}
+              <span class="location-chip location-{{ name | lower }}">{{ name }} {{ count }}</span>
+              {% endfor %}
+            </td>
+            <td data-label="IDs" class="id-cell">#{{ group.response_ids | join(', #') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
   <section class="container">
     <article class="board-chart-card">
       <h2>Responses by month</h2>

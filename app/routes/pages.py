@@ -9,6 +9,7 @@ from app.repositories.data_store import get_data_store
 from app.services.estimate import calculate_community_estimate
 from app.services.gaps import build_gap_records
 from app.services.groups import compute_group_statuses
+from app.services.response_groups import build_interview_date_groups
 from app.services.timeline import build_timeline
 from app.templating import templates
 
@@ -45,9 +46,11 @@ def _responses_board_response(request: Request) -> HTMLResponse:
     board = data.responses_board
     chart_labels = []
     chart_values = []
+    date_groups = None
     if board is not None:
         chart_labels = [month.label for month in board.months]
         chart_values = [month.count for month in board.months]
+        date_groups = build_interview_date_groups(board)
     return templates.TemplateResponse(
         request,
         "board.html",
@@ -59,6 +62,7 @@ def _responses_board_response(request: Request) -> HTMLResponse:
             board=board,
             chart_labels=chart_labels,
             chart_values=chart_values,
+            date_groups=date_groups,
         ),
     )
 

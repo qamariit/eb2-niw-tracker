@@ -11,6 +11,7 @@ from app.repositories.data_store import get_data_store
 from app.services.estimate import calculate_community_estimate
 from app.services.gaps import build_gap_records
 from app.services.groups import compute_group_statuses
+from app.services.response_groups import build_interview_date_groups
 from app.services.stats import build_dashboard
 from app.services.timeline import build_timeline
 
@@ -204,8 +205,10 @@ async def api_responses() -> dict:
     board = data.responses_board
     if board is None:
         raise HTTPException(status_code=404, detail="Responses board not loaded")
+    date_groups = build_interview_date_groups(board)
     return {
         "board": board.model_dump(mode="json"),
+        "interview_date_groups": date_groups.model_dump(mode="json"),
         "updated_at": data.data_updated_at.isoformat(),
     }
 
