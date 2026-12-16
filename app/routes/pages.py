@@ -50,7 +50,7 @@ def _responses_board_response(request: Request) -> HTMLResponse:
     if board is not None:
         chart_labels = [month.label for month in board.months]
         chart_values = [month.count for month in board.months]
-        date_groups = build_interview_date_groups(board)
+        date_groups = build_interview_date_groups(board, data.reinterviews)
     return templates.TemplateResponse(
         request,
         "board.html",

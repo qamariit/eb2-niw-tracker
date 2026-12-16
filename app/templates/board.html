@@ -68,6 +68,28 @@
         range ({{ board.earliest_date | format_date }} to {{ board.latest_date | format_date }}).
       </p>
     </div>
+
+    {% if date_groups.latest_reinterview_email_group %}
+    {% set latest = date_groups.latest_reinterview_email_group %}
+    <article class="latest-email-card" role="status">
+      <div class="current-update-head">
+        <span class="latest-email-pill">Latest reinterview email</span>
+        <time datetime="{{ latest.interview_date.isoformat() }}">{{ latest.interview_date | format_date }}</time>
+      </div>
+      <h2>First interview group: {{ latest.interview_date | format_date }}</h2>
+      <p>
+        This is the latest first-interview date with a community-reported reinterview email.
+        {% if latest.reinterview_dates %}
+        Reported reinterview date{% if latest.reinterview_dates|length != 1 %}s{% endif %}:
+        {% for item in latest.reinterview_dates %}{{ item | format_date }}{% if not loop.last %}, {% endif %}{% endfor %}.
+        {% endif %}
+        {% if latest.response_count %}
+        {{ latest.response_count }} response{% if latest.response_count != 1 %}s{% endif %} on the board share this interview date.
+        {% endif %}
+      </p>
+    </article>
+    {% endif %}
+
     <div class="group-summary-grid">
       <article class="board-stat">
         <p class="board-stat-label">Interview date groups</p>
@@ -96,27 +118,47 @@
             <th scope="col">Responses</th>
             <th scope="col">How far</th>
             <th scope="col">Days before latest</th>
+            <th scope="col">Reinterview email</th>
             <th scope="col">Locations</th>
             <th scope="col">IDs</th>
           </tr>
         </thead>
         <tbody>
           {% for group in date_groups.groups %}
-          <tr class="farness-{{ group.farness }}">
+          <tr class="farness-{{ group.farness }}{% if group.is_latest_reinterview_email_group %} is-latest-email{% endif %}{% if group.has_reinterview_email %} has-email{% endif %}">
             <td data-label="Interview date">
               <time datetime="{{ group.interview_date.isoformat() }}">{{ group.interview_date | format_date }}</time>
+              {% if group.is_latest_reinterview_email_group %}
+              <span class="latest-email-pill">Latest email</span>
+              {% endif %}
             </td>
             <td data-label="Responses"><strong>{{ group.response_count }}</strong></td>
             <td data-label="How far">
               <span class="farness-chip farness-{{ group.farness }}">{{ group.farness_label }}</span>
             </td>
             <td data-label="Days before latest">{{ group.days_from_latest }}</td>
+            <td data-label="Reinterview email">
+              {% if group.is_latest_reinterview_email_group %}
+              <span class="email-status email-latest">Latest reported</span>
+              {% elif group.has_reinterview_email %}
+              <span class="email-status email-yes">Email reported</span>
+              {% else %}
+              <span class="email-status email-no">No email yet</span>
+              {% endif %}
+              {% if group.reinterview_dates %}
+              <div class="board-muted small-note">
+                {% for item in group.reinterview_dates %}{{ item | format_date }}{% if not loop.last %}, {% endif %}{% endfor %}
+              </div>
+              {% endif %}
+            </td>
             <td data-label="Locations">
               {% for name, count in group.location_counts.items() %}
               <span class="location-chip location-{{ name | lower }}">{{ name }} {{ count }}</span>
               {% endfor %}
             </td>
-            <td data-label="IDs" class="id-cell">#{{ group.response_ids | join(', #') }}</td>
+            <td data-label="IDs" class="id-cell">
+              {% if group.response_ids %}#{{ group.response_ids | join(', #') }}{% else %}—{% endif %}
+            </td>
           </tr>
           {% endfor %}
         </tbody>

@@ -205,7 +205,7 @@ async def api_responses() -> dict:
     board = data.responses_board
     if board is None:
         raise HTTPException(status_code=404, detail="Responses board not loaded")
-    date_groups = build_interview_date_groups(board)
+    date_groups = build_interview_date_groups(board, data.reinterviews)
     return {
         "board": board.model_dump(mode="json"),
         "interview_date_groups": date_groups.model_dump(mode="json"),

@@ -29,6 +29,8 @@ def test_home_shows_responses_board(client: TestClient) -> None:
     assert "Current" in text
     assert "Groups by interview date" in text
     assert "Farther back" in text
+    assert "Latest reinterview email" in text
+    assert "Latest email" in text
     assert 'href="/tracker"' not in text
     assert 'href="/timeline"' not in text
     assert 'href="/experiences"' not in text

@@ -188,6 +188,87 @@ html[data-resolved-theme="dark"] .location-other {
   color: #ffd2a8;
 }
 
+.latest-email-card {
+  background: linear-gradient(145deg, #5b2d0f 0%, #a85a1e 55%, #ffb380 160%);
+  color: #fff;
+  border-radius: 18px;
+  box-shadow: var(--board-shadow);
+  padding: 1.2rem 1.35rem;
+  margin-bottom: 1rem;
+  border: 2px solid #ffd2a8;
+}
+
+.latest-email-card h2 {
+  margin: 0.4rem 0 0.5rem;
+  font-family: var(--font-display);
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+.latest-email-card p {
+  margin: 0;
+  color: #fff4e8;
+}
+
+.latest-email-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #8a3d08;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  margin-left: 0.35rem;
+}
+
+.latest-email-card .latest-email-pill {
+  margin-left: 0;
+  background: #fff4e8;
+}
+
+tr.is-latest-email {
+  outline: 2px solid #ffb380;
+  background: color-mix(in srgb, #ffb380 28%, var(--board-card));
+}
+
+tr.has-email:not(.is-latest-email) {
+  background: color-mix(in srgb, var(--board-lilac-soft) 40%, transparent);
+}
+
+.email-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.email-latest {
+  background: #ffb380;
+  color: #5c2f0a;
+}
+
+.email-yes {
+  background: var(--board-lilac-soft);
+  color: #5a4a8a;
+}
+
+.email-no {
+  background: color-mix(in srgb, var(--board-muted) 18%, transparent);
+  color: var(--board-muted);
+}
+
+.small-note {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+}
+
 .section-intro {
   margin: 0 0 1rem;
 }
