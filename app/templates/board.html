@@ -115,8 +115,6 @@
           <tr>
             <th scope="col">Interview date</th>
             <th scope="col">Responses</th>
-            <th scope="col">How far</th>
-            <th scope="col">Reinterview email</th>
             <th scope="col">Locations</th>
             <th scope="col">IDs</th>
           </tr>
@@ -131,23 +129,6 @@
               {% endif %}
             </td>
             <td data-label="Responses"><strong>{{ group.response_count }}</strong></td>
-            <td data-label="How far">
-              <span class="farness-chip farness-{{ group.farness }}">{{ group.farness_label }}</span>
-            </td>
-            <td data-label="Reinterview email">
-              {% if group.is_latest_reinterview_email_group %}
-              <span class="email-status email-latest">Latest reported</span>
-              {% elif group.has_reinterview_email %}
-              <span class="email-status email-yes">Email reported</span>
-              {% else %}
-              <span class="email-status email-no">No email yet</span>
-              {% endif %}
-              {% if group.reinterview_dates %}
-              <div class="board-muted small-note">
-                {% for item in group.reinterview_dates %}{{ item | format_date }}{% if not loop.last %}, {% endif %}{% endfor %}
-              </div>
-              {% endif %}
-            </td>
             <td data-label="Locations">
               {% for name, count in group.location_counts.items() %}
               <span class="location-chip location-{{ name | lower }}">{{ name }} {{ count }}</span>
