@@ -24,6 +24,9 @@ def test_home_shows_responses_board(client: TestClient) -> None:
     assert "All Responses by Date" in text
     assert "177" in text
     assert "Responses" in text
+    assert "17 February" in text
+    assert "22 January 2027" in text
+    assert "Current" in text
     assert 'href="/tracker"' not in text
     assert 'href="/timeline"' not in text
     assert 'href="/experiences"' not in text

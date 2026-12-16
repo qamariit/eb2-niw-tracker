@@ -9,6 +9,16 @@ latest_date: 2026-08-30
 location_totals:
   Islamabad: 173
   Other: 4
+current_updates:
+  - id: update-17feb-reinterview-email
+    label: Current
+    title: 17 February cohort — reinterview email
+    body: >-
+      Applicants whose first interview was on 17 February 2026 have received
+      reinterview emails for 22 January 2027. This is a current community-reported
+      update and is not an official embassy announcement for every case in that group.
+    reported_date: 2026-12-16
+    verified: false
 months:
   - id: 2025-03
     label: March 2025

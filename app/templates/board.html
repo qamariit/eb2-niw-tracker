@@ -18,6 +18,24 @@
     <p class="board-lede">{{ board.subtitle }}</p>
   </section>
 
+  {% if board.current_updates %}
+  <section class="container current-updates" aria-label="Current updates">
+    {% for update in board.current_updates %}
+    <article class="current-update-card" role="status">
+      <div class="current-update-head">
+        <span class="current-pill">{{ update.label }}</span>
+        {% if update.reported_date %}
+        <time datetime="{{ update.reported_date.isoformat() }}">{{ update.reported_date | format_date }}</time>
+        {% endif %}
+        {% if not update.verified %}<span class="board-muted">Community reported</span>{% endif %}
+      </div>
+      <h2>{{ update.title }}</h2>
+      <p>{{ update.body }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
   <section class="container board-stats" aria-label="Board summary">
     <article class="board-stat board-stat-primary">
       <p class="board-stat-label">Total Responses</p>

@@ -26,6 +26,17 @@ class ResponseMonth(BaseModel):
         return len(self.entries)
 
 
+class CurrentUpdate(BaseModel):
+    """A current community status note shown on the board."""
+
+    id: str
+    label: str = "Current"
+    title: str
+    body: str
+    reported_date: date | None = None
+    verified: bool = False
+
+
 class ResponsesBoard(BaseModel):
     """Root responses board YAML document."""
 
@@ -36,6 +47,7 @@ class ResponsesBoard(BaseModel):
     earliest_date: date
     latest_date: date
     location_totals: dict[str, int] = Field(default_factory=dict)
+    current_updates: list[CurrentUpdate] = Field(default_factory=list)
     months: list[ResponseMonth] = Field(default_factory=list)
 
     @model_validator(mode="after")

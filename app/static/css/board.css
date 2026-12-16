@@ -57,6 +57,58 @@ html[data-resolved-theme="dark"] .board-shell {
   color: var(--board-muted);
 }
 
+.current-updates {
+  margin: 1.25rem auto 0;
+}
+
+.current-update-card {
+  background: linear-gradient(145deg, #2d1b44 0%, #4a2f78 100%);
+  color: #fff;
+  border-radius: 18px;
+  box-shadow: var(--board-shadow);
+  padding: 1.2rem 1.35rem;
+}
+
+.current-update-card h2 {
+  margin: 0.45rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.current-update-card p {
+  margin: 0;
+  color: #efe8ff;
+  line-height: 1.55;
+}
+
+.current-update-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.current-update-head time,
+.current-update-head .board-muted {
+  color: #d7c9f3;
+}
+
+.current-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: #ffb380;
+  color: #5c2f0a;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
 .board-stats {
   display: grid;
   grid-template-columns: 1.1fr 1fr 1fr 1.2fr;
